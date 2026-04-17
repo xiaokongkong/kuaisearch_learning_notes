@@ -27,6 +27,9 @@ import transformers
 from sklearn.metrics import roc_auc_score, average_precision_score
 from scipy.special import softmax
 from transformers import set_seed
+from transformers import AutoModel, AutoTokenizer, AutoConfig
+from modelscope import snapshot_download
+
 set_seed(42)
 transformers.logging.set_verbosity_error()
 os.environ['WANDB_MODE'] = 'offline'
