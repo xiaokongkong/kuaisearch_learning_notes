@@ -3,6 +3,7 @@ import json
 import os
 from sentence_transformers import SentenceTransformer
 from tqdm import tqdm
+import torch
 
 # Configuration - Update these paths to your actual file locations
 CORPUS_PATH = "data/items.jsonl"  # Path to your product corpus JSONL file
@@ -61,10 +62,8 @@ print("Example texts (first 5):", item_texts[:5])
 
 # Initialize embedding model (BGE small Chinese v1.5 for Chinese text)
 model_name = "BAAI/bge-small-zh-v1.5"
-model = SentenceTransformer(
-    model_name,
-    model_kwargs={"device_map": "cuda:0", "torch_dtype": "auto"},
-)
+device = "cuda:0" if torch.cuda.is_available() else "cpu"
+model = SentenceTransformer(model_name, device=device)
 
 print("Ready for text encoding...")
 
@@ -72,7 +71,6 @@ print("Ready for text encoding...")
 embeddings = model.encode(
     item_texts,
     batch_size=256,
-    device="cuda:0",
     show_progress_bar=True,
 )
 
