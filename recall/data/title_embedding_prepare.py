@@ -7,7 +7,7 @@ import torch
 from modelscope import snapshot_download
 
 # Configuration - Update these paths to your actual file locations
-CORPUS_PATH = "data/items.jsonl"  # Path to your product corpus JSONL file
+CORPUS_PATH = "data/corpus.jsonl"  # Path to your product corpus JSONL file
 EMB_SAVE_DIR = "recall/data/embeddings"   # Directory to save generated embeddings
 MODEL_NAME = "BAAI/bge-small-zh-v1.5"  # BGE model
 MODEL_PATH = f"./model/{MODEL_NAME}"  # Path to the BGE model
