@@ -4,11 +4,13 @@ import os
 from sentence_transformers import SentenceTransformer
 from tqdm import tqdm
 import torch
+from modelscope import snapshot_download
 
 # Configuration - Update these paths to your actual file locations
 CORPUS_PATH = "data/items.jsonl"  # Path to your product corpus JSONL file
 EMB_SAVE_DIR = "recall/data/embeddings"   # Directory to save generated embeddings
-
+MODEL_NAME = "BAAI/bge-small-zh-v1.5"  # BGE model
+MODEL_PATH = f"models/{MODEL_NAME}"  # Path to the BGE model
 
 def load_item_texts(path: str, max_doc: int = None) -> list:
     """
@@ -61,9 +63,28 @@ print(f"Number of valid items loaded: {len(item_texts)}")
 print("Example texts (first 5):", item_texts[:5])
 
 # Initialize embedding model (BGE small Chinese v1.5 for Chinese text)
-model_name = "BAAI/bge-small-zh-v1.5"
 device = "cuda:0" if torch.cuda.is_available() else "cpu"
-model = SentenceTransformer(model_name, device=device)
+
+try:
+    # First try: Load directly from HuggingFace or local cache
+    print(f"Attempting to load model: {MODEL_NAME}")
+    model = SentenceTransformer(MODEL_NAME, device=device)
+    print("✅ Model loaded successfully (direct)")
+
+except Exception as e:
+    # Fallback: Download from ModelScope (MagicHub) and load locally
+    print(f"❌ Direct load failed, starting download from ModelScope: {str(e)}")
+
+    # Download model to specified directory
+    model_path = snapshot_download(
+        MODEL_NAME,
+        cache_dir=MODEL_PATH
+    )
+
+    # Load model from local path
+    model = SentenceTransformer(model_path, device=device)
+    print("✅ Model downloaded and loaded from ModelScope")
+
 
 print("Ready for text encoding...")
 
