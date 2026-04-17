@@ -5,7 +5,7 @@ from typing import Dict, List, Tuple
 # ========== Configuration ==========
 QUERIES_FILE = "recall/data/train.queries.tsv"
 QRELS_FILE = "recall/data/train.qrels.tsv"
-CORPUS_FILE = "data/corpus.jsonl"   # Your product corpus JSONL file
+CORPUS_FILE = "data/items.jsonl"   # Your product corpus JSONL file
 OUTPUT_QA_FILE = "recall/data/train_dpr.json"
 
 # Number of negative samples to sample per query (random from all non-positive samples)
