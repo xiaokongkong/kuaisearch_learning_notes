@@ -31,6 +31,8 @@ set_seed(42)
 transformers.logging.set_verbosity_error()
 os.environ['WANDB_MODE'] = 'offline'
 
+MODEL_NAME = "google-bert/bert-base-chinese"
+MODEL_PATH = f"./model/{MODEL_NAME}"  # ./model/google-bert/bert-base-chinese
 
 
 # Configuration
@@ -39,6 +41,23 @@ model_args, data_args, training_args = load_parameters()
 # Set device
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
+try:
+    print(f"Attempting to load model: {MODEL_NAME}")
+    # 先尝试加载本地模型（测试文件夹是否有效）
+    AutoModel.from_pretrained(MODEL_PATH)
+    print("✅ Model loaded successfully (direct)")
+except Exception as e:
+    print(f"❌ Direct load failed, starting download from ModelScope: {str(e)}")
+    # 本地没有 → 自动下载
+    snapshot_download(
+        MODEL_NAME,
+        local_dir=MODEL_PATH,
+        local_dir_use_symlinks=False
+    )
+    print("✅ Model downloaded and loaded from ModelScope")
+
+# 强制使用本地路径，不再去网络拉取
+model_args.model_name_or_path = MODEL_PATH
 
 # Load config
 config_peft = None
@@ -60,6 +79,7 @@ tokenizer = AutoTokenizer.from_pretrained(
     config_peft.base_model_name_or_path if isinstance(config_peft, PeftConfig) else model_args.model_name_or_path,
     use_fast=model_args.use_fast_tokenizer
 )
+
 if not hasattr(tokenizer, 'pad_token'):
     tokenizer.pad_token = tokenizer.eos_token  # Set pad token
 

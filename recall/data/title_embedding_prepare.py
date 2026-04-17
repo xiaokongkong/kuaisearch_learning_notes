@@ -10,7 +10,7 @@ from modelscope import snapshot_download
 CORPUS_PATH = "data/items.jsonl"  # Path to your product corpus JSONL file
 EMB_SAVE_DIR = "recall/data/embeddings"   # Directory to save generated embeddings
 MODEL_NAME = "BAAI/bge-small-zh-v1.5"  # BGE model
-MODEL_PATH = f"models/{MODEL_NAME}"  # Path to the BGE model
+MODEL_PATH = f"./model/{MODEL_NAME}"  # Path to the BGE model
 
 def load_item_texts(path: str, max_doc: int = None) -> list:
     """
@@ -77,7 +77,8 @@ except Exception as e:
     # Download model to specified directory
     model_path = snapshot_download(
         MODEL_NAME,
-        cache_dir=MODEL_PATH
+        local_dir=MODEL_PATH,
+        local_dir_use_symlinks=False
     )
 
     # Load model from local path
