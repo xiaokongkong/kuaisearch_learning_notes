@@ -70,7 +70,6 @@ try:
     print(f"Attempting to load model: {MODEL_NAME}")
     model = SentenceTransformer(MODEL_NAME, device=device)
     print("✅ Model loaded successfully (direct)")
-
 except Exception as e:
     # Fallback: Download from ModelScope (MagicHub) and load locally
     print(f"❌ Direct load failed, starting download from ModelScope: {str(e)}")
