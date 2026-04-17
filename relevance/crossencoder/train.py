@@ -54,8 +54,7 @@ except Exception as e:
     # 本地没有 → 自动下载
     snapshot_download(
         MODEL_NAME,
-        local_dir=MODEL_PATH,
-        local_dir_use_symlinks=False
+        local_dir=MODEL_PATH
     )
     print("✅ Model downloaded and loaded from ModelScope")
 
