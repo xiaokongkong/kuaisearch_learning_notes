@@ -5,7 +5,7 @@ from sentence_transformers import SentenceTransformer
 from tqdm import tqdm
 
 # Configuration - Update these paths to your actual file locations
-CORPUS_PATH = "data/corpus.jsonl"  # Path to your product corpus JSONL file
+CORPUS_PATH = "data/items.jsonl"  # Path to your product corpus JSONL file
 EMB_SAVE_DIR = "recall/data/embeddings"   # Directory to save generated embeddings
 
 
