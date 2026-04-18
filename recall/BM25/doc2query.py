@@ -62,6 +62,7 @@ def main():
 
     model = MT5ForConditionalGeneration.from_pretrained(
         model_args.model_name_or_path,
+        use_safetensors=True  # 关键：加载 safetensors 格式权重
     )
 
     full_dataset = Item2QueryTrainDataset(
