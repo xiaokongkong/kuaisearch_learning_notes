@@ -13,6 +13,16 @@ from transformers import (
     BertTokenizer,
     BertModel,
 )
+from modelscope import snapshot_download
+os.environ["TRANSFORMERS_VERBOSITY"] = "error"    # 关闭冗余日志
+os.environ["HUGGINGFACE_HUB_RETRY"] = "0"        # 禁止自动重试
+os.environ["HUGGINGFACE_HUB_TIMEOUT"] = "2"      # 超时2秒直接失败
+
+from huggingface_hub import configure_http_backend
+configure_http_backend(
+    timeout=2,
+    retries=0
+)
 transformers.logging.set_verbosity_error()
 import torch
 import torch.nn as nn
