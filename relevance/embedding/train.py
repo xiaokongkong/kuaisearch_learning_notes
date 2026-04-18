@@ -22,6 +22,8 @@ from utils import *
 from transformers import set_seed
 import torch.distributed as dist
 from parameters import load_parameters
+from modelscope import snapshot_download
+
 set_seed(42)
 model_args, data_args, training_args = load_parameters()
 model_name_or_path = model_args.model_name_or_path

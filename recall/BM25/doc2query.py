@@ -5,6 +5,7 @@ import torch.distributed as dist
 from tqdm import tqdm
 from torch.utils.data import random_split, DataLoader
 from torch.utils.data.distributed import DistributedSampler
+from modelscope import snapshot_download
 
 from transformers import (
     AutoTokenizer,
