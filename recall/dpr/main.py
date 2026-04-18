@@ -18,7 +18,7 @@ def main():
     parser.add_argument("--share_encoder", type=lambda x: x.lower() == 'true', default=None)
     
     # GetEmb args
-    parser.add_argument("--corpus_path", default="data/items.jsonl")
+    parser.add_argument("--corpus_path", default="data/corpus.jsonl")
     parser.add_argument("--num_docs", type=int, default=18605582)
     parser.add_argument("--emb_batch_size", type=int, default=2048, help="Batch size for embedding generation")
     parser.add_argument("--doc_encoder_path", default=None, help="Override path for doc encoder")

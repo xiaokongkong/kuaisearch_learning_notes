@@ -24,6 +24,21 @@ import torch.distributed as dist
 from parameters import load_parameters
 set_seed(42)
 model_args, data_args, training_args = load_parameters()
+model_name_or_path = model_args.model_name_or_path
+model_dir_name = model_name_or_path
+MODEL_PATH = f"./model/{model_dir_name}"
+if not os.path.exists(MODEL_PATH):
+    print(f"⚠️ 本地模型不存在，开始下载: {model_name_or_path}")
+    snapshot_download(
+        model_name_or_path,
+        local_dir=MODEL_PATH,
+        local_dir_use_symlinks=False
+    )
+    print(f"✅ 下载完成: {MODEL_PATH}")
+
+# 强制使用本地路径
+model_args.model_name_or_path = MODEL_PATH
+
 training_args.batch_sampler=BatchSamplers.NO_DUPLICATES
 
 train_dataset = load_dataset(data_args.train_file)
