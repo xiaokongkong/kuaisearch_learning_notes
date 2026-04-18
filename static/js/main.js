@@ -204,7 +204,7 @@ async function loadDemoData() {
 
   const files = {
     users: 'demo/users.jsonl',
-    items: 'demo/items.jsonl',
+    items: 'demo/corpus.jsonl',
     recall: 'demo/recall.jsonl',
     ranking: 'demo/rank.jsonl',
     relevance: 'demo/relevance.jsonl'

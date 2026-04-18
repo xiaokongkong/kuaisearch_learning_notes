@@ -6,7 +6,7 @@ from tqdm import tqdm
 from einops import rearrange
 from einops import pack
 # load title embedding
-data = np.load('embeddings/item_emb_512.npy')
+data = np.load('recall/data/embeddings/item_emb_512.npy')
 num, dim = data.shape
 print(data.shape)
 batch = 16
@@ -61,7 +61,7 @@ def code_check():
     usage_list = []
     max_duplicates = corpus_ids[:, -1].max()
     duplicates_rate = (corpus_ids[:, -1] > 0).sum() / corpus_ids.shape[0]
-    torch.save(corpus_ids, 'item_code.pt')
+    torch.save(corpus_ids, 'recall/data/embeddings/item_code.pt')
 
 
 
