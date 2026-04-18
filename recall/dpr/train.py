@@ -233,6 +233,28 @@ def train(args):
     )
 
     LOG_DIR = args.save_dir
+    model_name_or_path = args.base_model
+
+    model_dir_name = model_name_or_path.replace("/", "_")
+    MODEL_PATH = f"./model/{model_dir_name}"
+    try:
+        # 先尝试加载 tokenizer，能成功就说明模型存在
+        print(f"✅ 尝试直接加载模型: {model_name_or_path}")
+        tokenizer_test = BertTokenizer.from_pretrained(model_name_or_path)
+        print("✅ 模型加载成功，无需下载")
+        args.base_model = MODEL_PATH
+    except Exception as e:
+        # 加载失败 → 从 ModelScope 下载
+        print(f"❌ 加载失败，开始从 ModelScope 下载: {model_name_or_path}")
+        snapshot_download(
+            model_name_or_path,
+            local_dir=MODEL_PATH,
+            local_dir_use_symlinks=False
+        )
+        print(f"✅ 模型下载完成: {MODEL_PATH}")
+
+        # 下载后强制使用本地路径
+        args.base_model = MODEL_PATH
 
     tokenizer = BertTokenizer.from_pretrained(args.base_model)
     share_encoder = getattr(args, 'share_encoder', False)

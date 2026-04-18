@@ -147,7 +147,7 @@ bash scripts/recall_docT5query_eval.sh
 #### Method 3: Dense Retrieval (DPR)
 
 ```bash
-bash scripts/recall_dpr.sh
+nohup bash scripts/recall_dpr.sh > recall_dpr.txt 2>&1 &
 ```
 
 #### Method 4: Generative Retrieval (GR)
