@@ -22,9 +22,6 @@ from dataset import (
     GenerateDataset,
     QueryEvalCollator,
 )
-import os
-# 核心：强制关闭transformers的torch版本安全检查
-os.environ["TRANSFORMERS_DISABLE_TORCH_LOAD_SAFETY"] = "1"
 
 def get_dist_info():
     if dist.is_available() and dist.is_initialized():
