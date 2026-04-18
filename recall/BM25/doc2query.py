@@ -41,6 +41,8 @@ def main():
         # 尝试加载本地
         print(f"✅ 尝试加载本地模型：{MODEL_PATH}")
         tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH, use_fast=False)
+        # tokenizer 本地可用时，后续模型也统一走本地目录，避免触发远程下载
+        model_args.model_name_or_path = MODEL_PATH
     except Exception as e:
         # 本地不存在 → 自动下载
         print(f"⚠️ 本地模型不存在，从 ModelScope 下载：{model_name_or_path}")
