@@ -30,7 +30,7 @@ def faiss_kmeans():
         print(data.shape)
     codes = np.array(codes)
     print(centroids.shape)
-    np.save(f'embeddings/codes_512{clusters}_{datalen}.npy', codes)
+    np.save(f'recall/data/embeddings/codes_512{clusters}_{datalen}.npy', codes)
 
 
 
@@ -41,7 +41,7 @@ def code_check():
     from einops import rearrange, pack
     from tqdm import tqdm
     codes = torch.tensor(
-        np.load(f'embeddings/codes_512{clusters}_{datalen}.npy')).cuda().transpose(1,0)
+        np.load(f'recall/data/embeddings/codes_512{clusters}_{datalen}.npy')).cuda().transpose(1,0)
     print(codes.shape)
     num = codes.shape[0]
     dedup_dim = []
