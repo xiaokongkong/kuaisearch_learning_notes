@@ -240,6 +240,15 @@ def train(args):
 
     model_dir_name = model_name_or_path.replace("/", "_")
     MODEL_PATH = f"./model/{model_dir_name}"
+    snapshot_download(
+        model_name_or_path,
+        local_dir=MODEL_PATH,
+        local_dir_use_symlinks=False
+    )
+    print(f"✅ 模型下载完成: {MODEL_PATH}")
+
+    # 下载后强制使用本地路径
+    args.base_model = MODEL_PATH
     try:
         # 先尝试加载 tokenizer，能成功就说明模型存在
         print(f"✅ 尝试直接加载模型: {model_name_or_path}")
