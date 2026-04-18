@@ -242,8 +242,7 @@ def train(args):
     MODEL_PATH = f"./model/{model_dir_name}"
     snapshot_download(
         model_name_or_path,
-        local_dir=MODEL_PATH,
-        local_dir_use_symlinks=False
+        local_dir=MODEL_PATH
     )
     print(f"✅ 模型下载完成: {MODEL_PATH}")
 
