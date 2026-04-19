@@ -38,7 +38,7 @@ def build_text(obj: dict) -> str:
         if not v:
             continue
 
-        print(f"{k}: {v}")
+        print(f"{k}: {v}", k == "brand", v == "无品牌")
         # Critical modification: Skip brand field if value is "无品牌" (no brand in Chinese)
         if k == "brand" and v == "无品牌":
             continue
