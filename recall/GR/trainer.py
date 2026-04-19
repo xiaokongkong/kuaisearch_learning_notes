@@ -44,6 +44,7 @@ class IndexingTrainer(Trainer):
             rand_token_idx = torch.randint(0, L_valid, (B, L), device=logits.device)  # [B, L]
             rand_token_log_probs = log_probs_valid.gather(2, rand_token_idx.unsqueeze(-1)).squeeze(-1)  # [B, L]
             rand_neg_scores = (rand_token_log_probs * mask).sum(dim=1)  # [B]
+
             hardest_neg_scores = torch.max(log_probs_valid, dim=2)[0].sum(1)  # [B]
 
             lrank1 = F.relu(hardest_neg_scores - pos_scores + self.margin).mean()

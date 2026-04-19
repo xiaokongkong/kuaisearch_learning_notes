@@ -70,7 +70,10 @@ def main():
         ("5. FAISS K-means quantization (faiss_kmeans_quantize.py)", "recall/data/faiss_kmeans_quantize.py"),
         ("6. Build query-code mappings (process4gr.py)", "recall/data/process4gr.py"),
     ]
-    
+
+    """
+    nohup python recall/data/process4gr.py > process4gr.txt 2>&1 &
+    """
     # Pre-flight check: Verify all scripts exist
     missing_scripts = []
     for step_name, script_path in steps:
