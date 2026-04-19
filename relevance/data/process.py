@@ -38,6 +38,7 @@ def build_text(obj: dict) -> str:
         if not v:
             continue
 
+        print(f"{k}: {v}")
         # Critical modification: Skip brand field if value is "无品牌" (no brand in Chinese)
         if k == "brand" and v == "无品牌":
             continue
@@ -74,6 +75,9 @@ def main():
             # Extract and validate query text
             query = str(obj.get("query", "")).strip()
             if not query:
+                continue
+
+            if query != "月饼芝麻糖":
                 continue
 
             # Build cleaned item text from configured fields
