@@ -3,6 +3,8 @@ import math,logging,json,random,functools,os
 import types
 os.environ["TOKENIZERS_PARALLELISM"]='true'
 os.environ["WANDB_IGNORE_GLOBS"]='*.bin' ## not upload ckpt to wandb cloud
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
 ## third-party
 from accelerate import Accelerator
@@ -14,7 +16,6 @@ from transformers import (
     BertModel,
 )
 from modelscope import snapshot_download
-os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
 transformers.logging.set_verbosity_error()
 import torch
@@ -92,11 +93,11 @@ class DualEncoder(nn.Module):
 
         super().__init__()
         self.share_encoder = share_encoder
-        self.query_encoder = BertModel.from_pretrained(base_model, add_pooling_layer=False)
+        self.query_encoder = BertModel.from_pretrained(base_model, add_pooling_layer=False, local_files_only=True)
         if share_encoder:
             self.doc_encoder = self.query_encoder
         else:
-            self.doc_encoder = BertModel.from_pretrained(base_model, add_pooling_layer=False)
+            self.doc_encoder = BertModel.from_pretrained(base_model, add_pooling_layer=False, local_files_only=True)
     def forward(
         self,
         query_input_ids,
@@ -238,7 +239,7 @@ def train(args):
     LOG_DIR = args.save_dir
     model_name_or_path = args.base_model
 
-    model_dir_name = model_name_or_path.replace("/", "_")
+    model_dir_name = model_name_or_path
     MODEL_PATH = f"./model/{model_dir_name}"
     snapshot_download(
         model_name_or_path,
@@ -267,7 +268,7 @@ def train(args):
     #     # 下载后强制使用本地路径
     #     args.base_model = MODEL_PATH
 
-    tokenizer = BertTokenizer.from_pretrained(args.base_model)
+    tokenizer = BertTokenizer.from_pretrained(args.base_model, local_files_only=True)
     share_encoder = getattr(args, 'share_encoder', False)
     dual_encoder = DualEncoder(base_model=args.base_model, share_encoder=share_encoder)
     dual_encoder.train()
