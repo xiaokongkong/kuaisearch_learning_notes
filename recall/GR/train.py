@@ -168,6 +168,19 @@ def main():
 
 
     model_name = "google/mt5-base" if not args.LTRGR_flag else f"DSI/best_model"
+
+    model_dir_name = model_name
+    MODEL_PATH = f"./model/{model_dir_name}"
+    if not os.path.exists(MODEL_PATH):
+        print(f"⚠️ 本地模型不存在，从 ModelScope 下载: {model_name}")
+        snapshot_download(
+            model_name,
+            local_dir=MODEL_PATH,
+            local_dir_use_symlinks=False
+        )
+        print(f"✅ 下载完成: {MODEL_PATH}")
+    model_name = MODEL_PATH
+
     tokenizer = T5Tokenizer.from_pretrained(model_name, local_files_only=True)
 
     def build_trie():
