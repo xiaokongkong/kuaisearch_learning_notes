@@ -168,7 +168,7 @@ def main():
 
 
     model_name = "google/mt5-base" if not args.LTRGR_flag else f"DSI/best_model"
-    tokenizer = T5Tokenizer.from_pretrained(model_name)
+    tokenizer = T5Tokenizer.from_pretrained(model_name, local_files_only=True)
 
     def build_trie():
         print(f"[Trie] Build trie from codes: {args.code_file}")
@@ -194,7 +194,7 @@ def main():
     train_mode = 'gen' if not args.LTRGR_flag else 'rank'
     L = 32
 
-    SPIECE_UNDERLINE = "▁" 
+    SPIECE_UNDERLINE = "▁"
     INT_TOKEN_IDS = []
     for token, id in tokenizer.get_vocab().items():
         if token[0] == SPIECE_UNDERLINE:
@@ -210,7 +210,7 @@ def main():
         return INT_TOKEN_IDS
     
 
-    model = MT5ForConditionalGeneration.from_pretrained(model_name)
+    model = MT5ForConditionalGeneration.from_pretrained(model_name, local_files_only=True)
 
     total_params = sum(p.numel() for p in model.parameters())
     print(f"Total parameters: {total_params:,}")

@@ -153,7 +153,7 @@ nohup bash scripts/recall_dpr.sh > recall_dpr.txt 2>&1 &
 #### Method 4: Generative Retrieval (GR)
 
 ```bash
-bash scripts/recall_gr.sh
+nohup bash scripts/recall_gr.sh > recall_gr.txt 2>&1 &
 ```
 
 ---
