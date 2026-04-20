@@ -17,6 +17,7 @@ import os
 import json
 import pickle
 import wandb 
+from common.model_resolver import ensure_model_downloaded
 logging.getLogger("transformers").setLevel(logging.INFO)
 logging.getLogger("datasets").setLevel(logging.INFO)
 class RestrictTokenLogitsProcessor(LogitsProcessor):
@@ -164,22 +165,23 @@ def main():
     parser.add_argument('--train_file', type=str, default='recall/data/query_item_code_train.json') 
     parser.add_argument('--test_file', type=str,default='recall/data/query_item_code_test.json')  
     parser.add_argument('--code_file', type=str,default='recall/data/embeddings/item_code.pt')  
+    parser.add_argument(
+        '--download_priority',
+        type=str,
+        default='modelscope',
+        choices=['modelscope', 'huggingface'],
+        help="Model download provider priority.",
+    )
     args = parser.parse_args()    
 
 
     model_name = "google/mt5-base" if not args.LTRGR_flag else f"DSI/best_model"
 
-    model_dir_name = model_name
-    MODEL_PATH = f"./model/{model_dir_name}"
-    if not os.path.exists(MODEL_PATH):
-        print(f"⚠️ 本地模型不存在，从 ModelScope 下载: {model_name}")
-        snapshot_download(
-            model_name,
-            local_dir=MODEL_PATH,
-            local_dir_use_symlinks=False
-        )
-        print(f"✅ 下载完成: {MODEL_PATH}")
-    model_name = MODEL_PATH
+    model_name = ensure_model_downloaded(
+        model_name,
+        local_dir_use_symlinks=False,
+        download_priority=args.download_priority,
+    )
 
     tokenizer = T5Tokenizer.from_pretrained(model_name, local_files_only=True)
 

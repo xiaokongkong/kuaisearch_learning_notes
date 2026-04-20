@@ -22,21 +22,16 @@ from utils import *
 from transformers import set_seed
 import torch.distributed as dist
 from parameters import load_parameters
-from modelscope import snapshot_download
+from common.model_resolver import ensure_model_downloaded
 
 set_seed(42)
 model_args, data_args, training_args = load_parameters()
 model_name_or_path = model_args.model_name_or_path
-model_dir_name = model_name_or_path
-MODEL_PATH = f"./model/{model_dir_name}"
-if not os.path.exists(MODEL_PATH):
-    print(f"⚠️ 本地模型不存在，开始下载: {model_name_or_path}")
-    snapshot_download(
-        model_name_or_path,
-        local_dir=MODEL_PATH,
-        local_dir_use_symlinks=False
-    )
-    print(f"✅ 下载完成: {MODEL_PATH}")
+MODEL_PATH = ensure_model_downloaded(
+    model_name_or_path,
+    local_dir_use_symlinks=False,
+    download_priority=model_args.download_priority,
+)
 
 # 强制使用本地路径
 model_args.model_name_or_path = MODEL_PATH
@@ -74,4 +69,3 @@ if trainer.is_world_process_zero():
         optimize_metric="macro_f1",
         batch_size=training_args.per_device_eval_batch_size,
     )
-

@@ -90,6 +90,18 @@ KuaiSearch is, to the best of our knowledge, **the largest e-commerce search dat
 pip install -r requirements.txt
 ```
 
+### Model Download Provider Switch
+
+For training/inference scripts that auto-download base models, you can set download priority:
+
+```bash
+# Use ModelScope first (default)
+export MODEL_DOWNLOAD_PRIORITY=modelscope
+
+# Use HuggingFace first
+export MODEL_DOWNLOAD_PRIORITY=huggingface
+```
+
 
 ---
 
@@ -218,4 +230,3 @@ If you use KuaiSearch in your research, please cite our paper:
 ```
 
 ---
-

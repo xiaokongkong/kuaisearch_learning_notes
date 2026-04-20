@@ -53,6 +53,10 @@ class ModelArguments:
     model_name_or_path: str = field(
         metadata={"help": "Path to pretrained model or model identifier from huggingface.co/models"}
     )
+    download_priority: str = field(
+        default="modelscope",
+        metadata={"help": "Model download provider priority: 'modelscope' or 'huggingface'."},
+    )
     use_fast_tokenizer: bool = field(
         default=True,
         metadata={"help": "Whether to use one of the fast tokenizer (backed by the tokenizers library) or not."},

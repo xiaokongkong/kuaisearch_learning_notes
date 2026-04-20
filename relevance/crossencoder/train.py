@@ -28,7 +28,7 @@ from sklearn.metrics import roc_auc_score, average_precision_score
 from scipy.special import softmax
 from transformers import set_seed
 from transformers import AutoModel, AutoTokenizer, AutoConfig
-from modelscope import snapshot_download
+from common.model_resolver import ensure_model_downloaded
 
 set_seed(42)
 transformers.logging.set_verbosity_error()
@@ -38,25 +38,14 @@ os.environ['WANDB_MODE'] = 'offline'
 model_args, data_args, training_args = load_parameters()
 
 model_name_or_path = model_args.model_name_or_path
-model_dir_name = model_name_or_path
-MODEL_PATH = f"./model/{model_dir_name}"  # 自动生成本地路径
+MODEL_PATH = ensure_model_downloaded(
+    model_name_or_path,
+    download_priority=model_args.download_priority,
+)
 
 # Set device
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
-try:
-    print(f"Attempting to load model: {MODEL_NAME}")
-    # 先尝试加载本地模型（测试文件夹是否有效）
-    AutoModel.from_pretrained(MODEL_PATH)
-    print("✅ Model loaded successfully (direct)")
-except Exception as e:
-    print(f"❌ Direct load failed, starting download from ModelScope: {str(e)}")
-    # 本地没有 → 自动下载
-    snapshot_download(
-        MODEL_NAME,
-        local_dir=MODEL_PATH
-    )
-    print("✅ Model downloaded and loaded from ModelScope")
 
 # 强制使用本地路径，不再去网络拉取
 model_args.model_name_or_path = MODEL_PATH

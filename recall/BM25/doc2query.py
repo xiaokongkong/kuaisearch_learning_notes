@@ -5,7 +5,7 @@ import torch.distributed as dist
 from tqdm import tqdm
 from torch.utils.data import random_split, DataLoader
 from torch.utils.data.distributed import DistributedSampler
-from modelscope import snapshot_download
+from common.model_resolver import ensure_model_downloaded
 
 from transformers import (
     AutoTokenizer,
@@ -34,27 +34,14 @@ def main():
     model_args, data_args, training_args = load_parameters()
 
     model_name_or_path = model_args.model_name_or_path
-    model_dir_name = model_name_or_path
-    MODEL_PATH = f"./model/{model_dir_name}"  # 自动生成本地路径
-    try:
-        # 尝试加载本地
-        print(f"✅ 尝试加载本地模型：{MODEL_PATH}")
-        tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH, use_fast=False)
-        # tokenizer 本地可用时，后续模型也统一走本地目录，避免触发远程下载
-        model_args.model_name_or_path = MODEL_PATH
-    except Exception as e:
-        # 本地不存在 → 自动下载
-        print(f"⚠️ 本地模型不存在，从 ModelScope 下载：{model_name_or_path}")
-        snapshot_download(
-            model_name_or_path,
-            local_dir=MODEL_PATH
-        )
-        print(f"✅ 下载完成：{MODEL_PATH}")
-        model_args.model_name_or_path = MODEL_PATH
-        tokenizer = AutoTokenizer.from_pretrained(
-            model_args.model_name_or_path,
-            use_fast=False,
-        )
+    model_args.model_name_or_path = ensure_model_downloaded(
+        model_name_or_path,
+        download_priority=model_args.download_priority,
+    )
+    tokenizer = AutoTokenizer.from_pretrained(
+        model_args.model_name_or_path,
+        use_fast=False,
+    )
 
 
     # =========================

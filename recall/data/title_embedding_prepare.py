@@ -4,7 +4,7 @@ import os
 from sentence_transformers import SentenceTransformer
 from tqdm import tqdm
 import torch
-from modelscope import snapshot_download
+from common.model_resolver import ensure_model_downloaded
 
 # Configuration - Update these paths to your actual file locations
 CORPUS_PATH = "data/corpus.jsonl"  # Path to your product corpus JSONL file
@@ -75,9 +75,9 @@ except Exception as e:
     print(f"❌ Direct load failed, starting download from ModelScope: {str(e)}")
 
     # Download model to specified directory
-    model_path = snapshot_download(
+    model_path = ensure_model_downloaded(
         MODEL_NAME,
-        local_dir=MODEL_PATH
+        local_dir=MODEL_PATH,
     )
 
     # Load model from local path
