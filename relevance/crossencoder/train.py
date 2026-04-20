@@ -34,13 +34,13 @@ set_seed(42)
 transformers.logging.set_verbosity_error()
 os.environ['WANDB_MODE'] = 'offline'
 
-MODEL_NAME = "google-bert/bert-base-chinese"
-MODEL_PATH = f"./model/{MODEL_NAME}"  # ./model/google-bert/bert-base-chinese
-
-
 # Configuration
 model_args, data_args, training_args = load_parameters()
-    
+
+model_name_or_path = model_args.model_name_or_path
+model_dir_name = model_name_or_path
+MODEL_PATH = f"./model/{model_dir_name}"  # 自动生成本地路径
+
 # Set device
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
