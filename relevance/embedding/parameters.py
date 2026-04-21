@@ -3,7 +3,10 @@ from dataclasses import dataclass, field
 from typing import Optional
 import os
 
-from sentence_transformers import SentenceTransformerTrainingArguments
+try:
+    from sentence_transformers import SentenceTransformerTrainingArguments
+except ImportError:
+    from sentence_transformers.training_args import SentenceTransformerTrainingArguments
 from transformers import HfArgumentParser
 
 @dataclass

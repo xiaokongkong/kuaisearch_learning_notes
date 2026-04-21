@@ -27,6 +27,8 @@ from sklearn.metrics import accuracy_score, f1_score, roc_auc_score, average_pre
 from scipy.special import softmax
 from transformers import set_seed
 from common.model_resolver import ensure_model_downloaded
+import os
+os.environ["WANDB_MODE"] = "disabled"
 
 set_seed(42)
 model_args, data_args, training_args = load_parameters()

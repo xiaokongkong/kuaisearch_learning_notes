@@ -23,6 +23,8 @@ from transformers import set_seed
 import torch.distributed as dist
 from parameters import load_parameters
 from common.model_resolver import ensure_model_downloaded
+import os
+os.environ["WANDB_MODE"] = "disabled"
 
 set_seed(42)
 model_args, data_args, training_args = load_parameters()
