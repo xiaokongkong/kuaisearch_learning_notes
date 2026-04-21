@@ -181,19 +181,19 @@ bash scripts/relevance_data_process.sh
 #### Method 1: Cross-Encoder
 
 ```bash
-bash scripts/relevance_crossencoder.sh
+nohup bash scripts/relevance_crossencoder.sh > logs/relevance_crossencoder.txt 2>&1 &
 ```
 
 #### Method 2: Bi-Encoder (Embedding)
 
 ```bash
-bash scripts/relevance_embedding.sh
+nohup bash scripts/relevance_embedding.sh > logs/relevance_embedding.txt 2>&1 &
 ```
 
 #### Method 3: Generative Relevance (GR)
 
 ```bash
-bash scripts/relevance_gr.sh
+nohup bash scripts/relevance_gr.sh > logs/relevance_gr.txt 2>&1 &
 ```
 
 ---
