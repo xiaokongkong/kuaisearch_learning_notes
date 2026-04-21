@@ -82,7 +82,12 @@ def main():
                 continue
 
             # Extract relevance label (default to 0 if missing)
-            rel = int(obj.get("label", 0))
+            score = int(obj.get("score", 0))
+            if score == 3:
+                label = 1
+            else:
+                label = 0
+            rel = label
 
             # Create final record
             record = {
