@@ -1,10 +1,17 @@
 import os
+import sys
 import json
+from pathlib import Path
 import torch
 import torch.distributed as dist
 from tqdm import tqdm
 from torch.utils.data import random_split, DataLoader
 from torch.utils.data.distributed import DistributedSampler
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from common.model_resolver import ensure_model_downloaded
 
 from transformers import (
