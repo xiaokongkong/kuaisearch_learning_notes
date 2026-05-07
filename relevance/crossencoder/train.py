@@ -9,6 +9,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+os.environ.setdefault("WANDB_DISABLED", "true")
+os.environ.setdefault("WANDB_MODE", "disabled")
+
 from sklearn.metrics import f1_score
 from transformers import (
     AutoModelForSequenceClassification,
@@ -39,7 +42,7 @@ from common.model_resolver import ensure_model_downloaded
 
 set_seed(42)
 transformers.logging.set_verbosity_error()
-os.environ['WANDB_MODE'] = 'offline'
+os.environ["WANDB_MODE"] = "disabled"
 
 # Configuration
 model_args, data_args, training_args = load_parameters()

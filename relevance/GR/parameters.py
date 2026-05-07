@@ -94,6 +94,7 @@ def load_parameters():
         model_args, data_args, training_args = parser.parse_args_into_dataclasses()
         
     training_args.load_best_model_at_end = True
+    training_args.report_to = []
     training_args.bf16 = True
     training_args.fp16 = False
     training_args.ddp_find_unused_parameters = False

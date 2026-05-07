@@ -8,6 +8,8 @@ from test import evaluate_model
 
 # Set environment variables
 os.environ["TOKENIZERS_PARALLELISM"] = 'true'
+os.environ.setdefault("WANDB_DISABLED", "true")
+os.environ.setdefault("WANDB_MODE", "disabled")
 os.environ["WANDB_IGNORE_GLOBS"] = '*.bin'
 
 def main():

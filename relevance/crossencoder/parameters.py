@@ -97,4 +97,5 @@ def load_parameters():
     else:
         model_args, data_args, training_args = parser.parse_args_into_dataclasses()
     training_args.load_best_model_at_end = True
+    training_args.report_to = []
     return model_args, data_args, training_args

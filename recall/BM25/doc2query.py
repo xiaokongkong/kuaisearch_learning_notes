@@ -12,6 +12,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+os.environ.setdefault("WANDB_DISABLED", "true")
+os.environ.setdefault("WANDB_MODE", "disabled")
+
 from common.model_resolver import ensure_model_downloaded
 
 from transformers import (
@@ -48,6 +51,7 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(
         model_args.model_name_or_path,
         use_fast=False,
+        legacy=True,
     )
 
 
@@ -98,7 +102,7 @@ def main():
     # =========================
     # Part 2) Generate
     # =========================
-    dataloader_num_workers = 8
+    dataloader_num_workers = 2
 
     generate_dataset = GenerateDataset(
         path_to_data=data_args.test_file,

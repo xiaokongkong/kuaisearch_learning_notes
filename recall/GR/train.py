@@ -5,6 +5,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+import os
+
+os.environ.setdefault("WANDB_DISABLED", "true")
+os.environ.setdefault("WANDB_MODE", "disabled")
+
 from transformers import LogitsProcessor
 from dataset import IndexingTrainDataset, IndexingCollator, QueryEvalCollator
 from transformers import MT5Tokenizer, T5Tokenizer, MT5ForConditionalGeneration, TrainingArguments, TrainerCallback, MT5Config
@@ -20,10 +25,8 @@ import torch.distributed as dist
 import logging
 import time
 import gc
-import os
 import json
 import pickle
-import wandb 
 from common.model_resolver import ensure_model_downloaded
 logging.getLogger("transformers").setLevel(logging.INFO)
 logging.getLogger("datasets").setLevel(logging.INFO)
@@ -190,7 +193,7 @@ def main():
         download_priority=args.download_priority,
     )
 
-    tokenizer = T5Tokenizer.from_pretrained(model_name, local_files_only=True)
+    tokenizer = T5Tokenizer.from_pretrained(model_name, local_files_only=True, legacy=True)
 
     def build_trie():
         print(f"[Trie] Build trie from codes: {args.code_file}")
@@ -282,7 +285,7 @@ def main():
         dataloader_num_workers=8,
         gradient_accumulation_steps=1,
         ddp_find_unused_parameters=False,
-        report_to=["none"],
+        report_to=[],
     )
 
     trainer = IndexingTrainer(
