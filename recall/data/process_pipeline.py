@@ -15,6 +15,8 @@ import sys
 import os
 from datetime import datetime
 
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
 
 def run_step(step_name: str, script_path: str) -> bool:
     """
@@ -33,13 +35,23 @@ def run_step(step_name: str, script_path: str) -> bool:
     print(f"Script: {script_path}")
     print(f"{'='*60}\n")
     
+    env = os.environ.copy()
+    existing_pythonpath = env.get("PYTHONPATH")
+    env["PYTHONPATH"] = (
+        PROJECT_ROOT
+        if not existing_pythonpath
+        else os.pathsep.join([PROJECT_ROOT, existing_pythonpath])
+    )
+
     try:
         # Execute script and stream output in real-time
         result = subprocess.run(
             [sys.executable, script_path],
             check=True,
             text=True,
-            capture_output=False
+            capture_output=False,
+            cwd=PROJECT_ROOT,
+            env=env,
         )
         
         print(f"\n✅ {step_name} completed successfully\n")
@@ -77,7 +89,7 @@ def main():
     # Pre-flight check: Verify all scripts exist
     missing_scripts = []
     for step_name, script_path in steps:
-        if not os.path.exists(script_path):
+        if not os.path.exists(os.path.join(PROJECT_ROOT, script_path)):
             missing_scripts.append(script_path)
     
     if missing_scripts:

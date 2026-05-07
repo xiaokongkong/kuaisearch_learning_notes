@@ -134,10 +134,12 @@ xxx/KuaiSearch/model# tree -L 1
 |-- Llama-3.2-3B
 |-- XLM-RoBERTa-Base
 |-- bert-base-chinese
-|-- google # 里面存的是mt5-base
-|-- google-bert  # 
-|-- meta-llama
-`-- mt5-base  # 这是用数据训练后的 mt5-base
+|-- google # 里面存的是 mt5-base (ori)
+|-- google-bert  # 里面存的是 bert-base-chinese (ori)
+|-- meta-llama  # 里面存的是 Llama-3.2-3B (ori)
+|-- mt5-base  # 这是用数据训练后的 mt5-base
+
+> 在`KuaiSearch/`目录下新建 `logs` 目录，用于存放实验日志。
 ---
 
 ### Recall
@@ -145,31 +147,31 @@ xxx/KuaiSearch/model# tree -L 1
 #### Step 1: Data Preprocessing
 
 ```bash
-nohup bash scripts/recall_data_process.sh > recall_data_process.txt 2>&1 &
+nohup bash scripts/recall_data_process.sh > logs/recall_data_process.txt 2>&1 &
 ```
 
 #### Method 1: BM25
 
 ```bash
-nohup bash scripts/recall_bm25_eval.sh > recall_bm25.txt 2>&1 &
+nohup bash scripts/recall_bm25_eval.sh > logs/recall_bm25.txt 2>&1 &
 ```
 #### Method 2: DocT5Query
 
 ```bash
-nohup bash scripts/recall_doc2query.sh > recall_doc2query.txt 2>&1 &
-nohup bash scripts/recall_docT5query_eval.sh > recall_docT5query.txt 2>&1 &
+nohup bash scripts/recall_doc2query.sh > logs/recall_doc2query.txt 2>&1 &
+nohup bash scripts/recall_docT5query_eval.sh > logs/recall_docT5query.txt 2>&1 &
 ```
 
 #### Method 3: Dense Retrieval (DPR)
 
 ```bash
-nohup bash scripts/recall_dpr.sh > recall_dpr.txt 2>&1 &
+nohup bash scripts/recall_dpr.sh > logs/recall_dpr.txt 2>&1 &
 ```
 
 #### Method 4: Generative Retrieval (GR)
 
 ```bash
-nohup bash scripts/recall_gr.sh > recall_gr.txt 2>&1 &
+nohup bash scripts/recall_gr.sh > logs/recall_gr.txt 2>&1 &
 ```
 
 ---
