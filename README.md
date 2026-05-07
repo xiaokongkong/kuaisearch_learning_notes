@@ -1,11 +1,5 @@
 # KuaiSearch
-
-
-<div align="center">
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="License">
-  <a href="https://arxiv.org/abs/2602.11518"><img src="https://img.shields.io/badge/arXiv-2602.11518-b31b1b?logo=arxiv" alt="arXiv"></a>
-  <a href="https://huggingface.co/datasets/benchen4395/KuaiSearch"><img src="https://img.shields.io/badge/🤗%20Dataset-KuaiSearch-blue" alt="HuggingFace Dataset"></a>
-</div>
+手把手教你拉取数据集，复现 kuaisearch 的代码
 
 **KuaiSearch** is a large-scale e-commerce search dataset and full-stack benchmark system built from real user search interactions on the [Kuaishou](https://www.kuaishou.com) platform. It covers the three core stages of modern industrial search pipelines: **Recall**, **Relevance**, and **Ranking**. Each stage provides multiple algorithmic baselines, allowing researchers to systematically evaluate and compare methods
 
@@ -133,7 +127,17 @@ Or manually download from: **https://huggingface.co/datasets/benchen4395/KuaiSea
 ## Usage
 
 > ⚠️ All commands must be run from the `KuaiSearch/` project root.
+> 模型下载后的存放路径是 `KuaiSearch/model/`
 
+xxx/KuaiSearch/model# tree -L 1
+.
+|-- Llama-3.2-3B
+|-- XLM-RoBERTa-Base
+|-- bert-base-chinese
+|-- google # 里面存的是mt5-base
+|-- google-bert  # 
+|-- meta-llama
+`-- mt5-base  # 这是用数据训练后的 mt5-base
 ---
 
 ### Recall
@@ -141,19 +145,19 @@ Or manually download from: **https://huggingface.co/datasets/benchen4395/KuaiSea
 #### Step 1: Data Preprocessing
 
 ```bash
-bash scripts/recall_data_process.sh
+nohup bash scripts/recall_data_process.sh > recall_data_process.txt 2>&1 &
 ```
 
 #### Method 1: BM25
 
 ```bash
-bash scripts/recall_bm25_eval.sh
+nohup bash scripts/recall_bm25_eval.sh > recall_bm25.txt 2>&1 &
 ```
 #### Method 2: DocT5Query
 
 ```bash
-bash scripts/recall_doc2query.sh
-bash scripts/recall_docT5query_eval.sh
+nohup bash scripts/recall_doc2query.sh > recall_doc2query.txt 2>&1 &
+nohup bash scripts/recall_docT5query_eval.sh > recall_docT5query.txt 2>&1 &
 ```
 
 #### Method 3: Dense Retrieval (DPR)
@@ -175,7 +179,7 @@ nohup bash scripts/recall_gr.sh > recall_gr.txt 2>&1 &
 #### Step 1: Data Preprocessing
 
 ```bash
-bash scripts/relevance_data_process.sh
+nohup bash scripts/relevance_data_process.sh > logs/relevance_data_process.txt 2>&1 &
 ```
 
 #### Method 1: Cross-Encoder
@@ -187,12 +191,16 @@ nohup bash scripts/relevance_crossencoder.sh > logs/relevance_crossencoder.txt 2
 #### Method 2: Bi-Encoder (Embedding)
 
 ```bash
+# download model
+modelscope download --model AI-ModelScope/xlm-roberta-base --local_dir ./model/XLM-roberta-base
 nohup bash scripts/relevance_embedding.sh > logs/relevance_embedding.txt 2>&1 &
 ```
 
 #### Method 3: Generative Relevance (GR)
 
 ```bash
+# download model
+modelscope download --model LLM-Research/Llama-3.2-3B-Instruct --local_dir ./model/meta-llama/Llama-3.2-3B
 nohup bash scripts/relevance_gr.sh > logs/relevance_gr.txt 2>&1 &
 ```
 
