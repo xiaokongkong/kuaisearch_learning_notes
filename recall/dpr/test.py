@@ -219,11 +219,11 @@ def parse_args():
         default="recall/data/test.qrels.tsv",
     )
     
-    parser.add_argument("--encoding_batch_size", type=int, default=512)
+    parser.add_argument("--encoding_batch_size", type=int, default=2048)
     parser.add_argument("--num_shards", type=int, default=8,
                         help="doc embedding 分成多少个 shard_n.npy")
-    parser.add_argument("--embedding_dir",default="./doc_embedding_s")
-    parser.add_argument("--pretrained_model_path",default="./model_signle/best/encoder")
+    parser.add_argument("--embedding_dir",default="./doc_embedding")
+    parser.add_argument("--pretrained_model_path",default="./model_single/best/doc_encoder")
     parser.add_argument("--top_k", type=int, default=100)
     args = parser.parse_args()
     return args
