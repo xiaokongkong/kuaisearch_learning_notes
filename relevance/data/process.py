@@ -7,7 +7,7 @@ random.seed(42)
 
 # Input/output configuration
 INPUT_PATH = "data/relevance.jsonl"
-OUTPUT_PREFIX = "rank"      # Output prefix: rank.train.jsonl / rank.valid.jsonl / rank.test.jsonl
+OUTPUT_PREFIX = "relevance"      # Output prefix: relevance.train.jsonl / relevance.valid.jsonl / relevance.test.jsonl
 TEST_EVERY = 10             # Sample 1 out of every N records for test set (1/10)
 VALIDATION_FRACTION = 0.01  # 1% of training data for validation set
 

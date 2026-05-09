@@ -39,10 +39,10 @@ class TrainingDataProcessor:
         self.corpus_file = os.path.join(self.data_path, "corpus.jsonl")
 
         # Embedding & mapping file paths (in the same data_path)
-        self.item_emb_path = os.path.join('./data', "item_title_emb.npy")
-        self.query_emb_path = os.path.join('./data', "query_emb.npy")
-        self.item_id2idx_path = os.path.join('./data', "item_id2idx.json")
-        self.session_id2idx_path = os.path.join('./data', "session_id2idx.json")
+        self.item_emb_path = os.path.join('./ranking/data', "item_title_emb.npy")
+        self.query_emb_path = os.path.join('./ranking/data', "query_emb.npy")
+        self.item_id2idx_path = os.path.join('./ranking/data', "item_id2idx.json")
+        self.session_id2idx_path = os.path.join('./ranking/data', "session_id2idx.json")
 
         # ====== 1. Load embeddings and mappings (memmap) ======
         self._load_embeddings()

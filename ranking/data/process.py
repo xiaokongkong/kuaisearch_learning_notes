@@ -27,11 +27,11 @@ DATA_DIR = "data"
 SAMPLES_FILE = os.path.join(DATA_DIR, "rank.jsonl")
 CORPUS_FILE = os.path.join(DATA_DIR, "corpus.jsonl")
 
-QUERY_EMB_NPY = os.path.join('./', "query_emb.npy")
-SESSION_ID2IDX = os.path.join('./', "session_id2idx.json")
+QUERY_EMB_NPY = os.path.join('./ranking/data', "query_emb.npy")
+SESSION_ID2IDX = os.path.join('./ranking/data', "session_id2idx.json")
 
-ITEM_EMB_NPY = os.path.join('./', "item_title_emb.npy")
-ITEM_ID2IDX = os.path.join('./', "item_id2idx.json")
+ITEM_EMB_NPY = os.path.join('./ranking/data', "item_title_emb.npy")
+ITEM_ID2IDX = os.path.join('./ranking/data', "item_id2idx.json")
 
 MODEL_NAME = "BAAI/bge-small-zh-v1.5"
 MODEL_PATH = f"./model/{MODEL_NAME}"
