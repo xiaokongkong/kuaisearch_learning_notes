@@ -48,13 +48,19 @@ def collect_session_queries():
         return session2query
         
     with open(SAMPLES_FILE, "r", encoding="utf-8") as f:
-        for line in f:
+        for line_num, line in enumerate(f, 1):
             line = line.strip()
             if not line:
                 continue
-            obj = json.loads(line)
-            sid = obj["session_id"]
-            q = obj["query"]
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError as e:
+                print(f"[WARN] JSON parse error at {SAMPLES_FILE} line {line_num}: {e}. Skipped.")
+                continue
+            sid = obj.get("session_id")
+            q = obj.get("query")
+            if sid is None or q is None:
+                continue
             if sid not in session2query:
                 session2query[sid] = q
     return session2query
@@ -66,13 +72,19 @@ def collect_items():
     if not os.path.exists(CORPUS_FILE):
         print(f"[WARN] File not found: {CORPUS_FILE}. Skipping Item processing.")
         return items
-        
+
     with open(CORPUS_FILE, "r", encoding="utf-8") as f:
-        for line in f:
+        for line_num, line in enumerate(f, 1):
             line = line.strip()
             if not line:
                 continue
-            obj = json.loads(line)
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError as e:
+                print(f"[WARN] JSON parse error at {CORPUS_FILE} line {line_num}: {e}. Skipped.")
+                continue
+            if "item_id" not in obj:
+                continue
             items.append((obj["item_id"], obj.get("item_title", "")))
     return items
 
