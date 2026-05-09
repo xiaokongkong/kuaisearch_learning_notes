@@ -87,8 +87,8 @@ class DINModel(nn.Module):
         self.version=version
         # Sparse feature embedding layers
         self.user_embedding_dims = {
-            'gender': (2, 8),          # Gender: 3 classes
-            'age': (7, 16),           # Age: 10 classes
+            'gender': (3, 8),          # Gender: 0=M, 1=F, 2=unknown
+            'age': (10, 16),           # Age: 0-6 known buckets, 9=unknown
             'user_id': (102086+1, user_id_embedding_dim),  # User ID: 0-15482
         }
 
@@ -312,8 +312,8 @@ class DCNModel(nn.Module):
         self.version=version
         # Sparse feature embedding layers
         self.user_embedding_dims = {
-            'gender': (2, 8),          # Gender: 3 classes
-            'age': (7, 16),           # Age: 10 classes
+            'gender': (3, 8),          # Gender: 0=M, 1=F, 2=unknown
+            'age': (10, 16),           # Age: 0-6 known buckets, 9=unknown
             'user_id': (102086+1, user_id_embedding_dim),  # User ID: 0-15482
         }
 
@@ -470,8 +470,8 @@ class DNNModel(nn.Module):
         self.version=version
         # Sparse feature embedding layers
         self.user_embedding_dims = {
-            'gender': (2, 8),          # Gender: 3 classes
-            'age': (7, 16),           # Age: 10 classes
+            'gender': (3, 8),          # Gender: 0=M, 1=F, 2=unknown
+            'age': (10, 16),           # Age: 0-6 known buckets, 9=unknown
             'user_id': (102086+1, user_id_embedding_dim),  # User ID: 0-15482
         }
 
@@ -624,8 +624,8 @@ class WideDeepModel(nn.Module):
         # 1. Feature Dimension Definitions
         # ==========================================
         self.user_embedding_dims = {
-            'gender': (2, 8),           
-            'age': (7, 16),            
+            'gender': (3, 8),           # 0=M, 1=F, 2=unknown
+            'age': (10, 16),            # 0-6 known buckets, 9=unknown
             'user_id': (102086+1, user_id_embedding_dim), 
         }
 
