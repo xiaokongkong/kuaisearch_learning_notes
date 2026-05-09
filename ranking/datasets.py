@@ -75,41 +75,57 @@ class TrainingDataProcessor:
         # 1. User profiles
         self.user_features = {}
         with open(self.user_feat_file, "r") as f:
-            for line in tqdm(f, desc="Users"):
+            for line_num, line in enumerate(tqdm(f, desc="Users"), 1):
                 line = line.strip()
                 if not line:
                     continue
-                obj = json.loads(line)
-                uid = obj["user_id"]
+                try:
+                    obj = json.loads(line)
+                except json.JSONDecodeError as e:
+                    print(f"[WARN] JSON parse error at {self.user_feat_file} line {line_num}: {e}. Skipped.")
+                    continue
+                uid = obj.get("user_id")
+                if uid is None:
+                    continue
                 self.user_features[uid] = obj
 
         # 2. Item information (sparse features only, no title_emb)
         self.item_corpus = {}
         with open(self.corpus_file, "r") as f:
-            for line in tqdm(f, desc="Items"):
+            for line_num, line in enumerate(tqdm(f, desc="Items"), 1):
                 line = line.strip()
                 if not line:
                     continue
-                obj = json.loads(line)
-                iid = obj["item_id"]
+                try:
+                    obj = json.loads(line)
+                except json.JSONDecodeError as e:
+                    print(f"[WARN] JSON parse error at {self.corpus_file} line {line_num}: {e}. Skipped.")
+                    continue
+                iid = obj.get("item_id")
+                if iid is None:
+                    continue
                 self.item_corpus[iid] = obj
 
 
         raw_all_train = []
         raw_test_samples = []
 
-        
+
         # Provide total for tqdm progress bar (optional)
         total = sum(1 for _ in open(self.samples_file, "r"))
         with open(self.samples_file, "r") as f:
-            for line in tqdm(f, total=total, desc="Samples"):
+            for line_num, line in enumerate(tqdm(f, total=total, desc="Samples"), 1):
                 line = line.strip()
                 if not line:
                     continue
-                obj = json.loads(line)
-        
+                try:
+                    obj = json.loads(line)
+                except json.JSONDecodeError as e:
+                    print(f"[WARN] JSON parse error at {self.samples_file} line {line_num}: {e}. Skipped.")
+                    continue
+
                 split_type = obj.get("split", "train")  # Default to train
-        
+
                 # Split train and test based on 'split' field
                 if split_type == "test":
                     raw_test_samples.append(obj)
