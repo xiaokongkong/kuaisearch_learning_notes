@@ -204,11 +204,11 @@ class TrainingDataProcessor:
         }
 
         if user is None:
-            gender_idx = 2 
+            gender_idx = 2
             age_idx = 9
         else:
-            gender_idx = gender_map.get(user.get('gender'))
-            age_idx = age_map.get(user.get('age'))
+            gender_idx = gender_map.get(user.get('gender'), 2)
+            age_idx = age_map.get(user.get('age'), 9)
 
 
         return {
