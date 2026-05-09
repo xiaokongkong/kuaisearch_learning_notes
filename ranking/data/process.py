@@ -1,9 +1,17 @@
 import os
+import sys
 import json
 import torch
 import numpy as np
+from pathlib import Path
 from tqdm import tqdm
 from transformers import AutoTokenizer, AutoModel
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from common.model_resolver import ensure_model_downloaded
 
 """
 Merged vector encoding script:
@@ -26,6 +34,7 @@ ITEM_EMB_NPY = os.path.join('./', "item_title_emb.npy")
 ITEM_ID2IDX = os.path.join('./', "item_id2idx.json")
 
 MODEL_NAME = "BAAI/bge-small-zh-v1.5"
+MODEL_PATH = f"./model/{MODEL_NAME}"
 MAX_LEN = 32
 BATCH_SIZE = 1024
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
@@ -112,8 +121,25 @@ def encode_and_save(texts, ids, tokenizer, model, npy_path, json_path, desc):
 
 def main():
     print(f"[INFO] Loading model {MODEL_NAME} on {DEVICE} ...")
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, trust_remote_code=True)
-    model = AutoModel.from_pretrained(MODEL_NAME, trust_remote_code=True).to(DEVICE)
+    try:
+        # First try: Load directly from HuggingFace or local cache
+        print(f"Attempting to load model: {MODEL_NAME}")
+        tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, trust_remote_code=True)
+        model = AutoModel.from_pretrained(MODEL_NAME, trust_remote_code=True).to(DEVICE)
+        print("✅ Model loaded successfully (direct)")
+    except Exception as e:
+        # Fallback: Download from ModelScope (MagicHub) and load locally
+        print(f"❌ Direct load failed, starting download from ModelScope: {str(e)}")
+
+        model_path = ensure_model_downloaded(
+            MODEL_NAME,
+            local_dir=MODEL_PATH,
+        )
+
+        tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
+        model = AutoModel.from_pretrained(model_path, trust_remote_code=True).to(DEVICE)
+        print("✅ Model downloaded and loaded from ModelScope")
+
     model.eval()
     print("[INFO] Model loaded successfully!\n")
 

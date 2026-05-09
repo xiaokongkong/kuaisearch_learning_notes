@@ -213,14 +213,14 @@ nohup bash scripts/relevance_gr.sh > logs/relevance_gr.txt 2>&1 &
 #### Step 1: Data Preprocessing
 
 ```bash
-bash scripts/ranking_data_process.sh
+nohup bash scripts/ranking_data_process.sh > logs/ranking_data_process.txt 2>&1 &
 ```
 
 #### Step 2: Train
 
 ```bash
 # Default model: DCNv1
-bash scripts/ranking_train.sh
+nohup bash scripts/ranking_train.sh > logs/ranking_train.txt 2>&1 &
 ```
 
 ---
