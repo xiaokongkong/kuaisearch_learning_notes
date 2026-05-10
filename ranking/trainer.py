@@ -395,7 +395,7 @@ class DCNAccelerateTrainer:
             return
 
         map_location = self.accelerator.device
-        ckpt = torch.load(path, map_location=map_location)
+        ckpt = torch.load(path, map_location=map_location, weights_only=False)
 
         unwrapped_model = self.accelerator.unwrap_model(self.model)
         unwrapped_model.load_state_dict(ckpt["model_state_dict"])
