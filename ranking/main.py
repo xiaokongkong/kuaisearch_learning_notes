@@ -117,9 +117,12 @@ def main():
     test_loss, test_auc = trainer.evaluate_test()
 
     if trainer.is_main:
-        trainer.accelerator.print(
-            f"[TEST RESULT] LogLoss={test_loss:.6f}, AUC={test_auc:.6f}"
-        )
+        if test_loss is None or test_auc is None:
+            trainer.accelerator.print("[TEST RESULT] skipped (no test set)")
+        else:
+            trainer.accelerator.print(
+                f"[TEST RESULT] LogLoss={test_loss:.6f}, AUC={test_auc:.6f}"
+            )
 
 
 if __name__ == "__main__":
