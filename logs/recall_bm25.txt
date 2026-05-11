@@ -1,0 +1,555 @@
+nohup: ignoring input
+/root/mambaforge/envs/llm/lib/python3.9/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Initializing retriever...
+Building index...
+
+Building TDF matrix:   0%|          | 0/6634118 [00:00<?, ?it/s]Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.642 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.748 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.712 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.656 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.729 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.649 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.751 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.761 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.743 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.657 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.716 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.709 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.662 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.840 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.873 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.663 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.809 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.688 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.724 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.709 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.976 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.973 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.903 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.895 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.929 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.838 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.076 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.101 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model cost 0.902 seconds.
+Loading model from cache /tmp/jieba.cache
+Prefix dict has been built successfully.
+Loading model cost 1.052 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.742 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.838 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+
+Building TDF matrix:   0%|          | 1/6634118 [00:04<8552:53:07,  4.64s/it]Loading model cost 1.118 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.152 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.704 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.060 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.712 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.088 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.072 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.922 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.850 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.669 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.262 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.246 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.740 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.128 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.258 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.263 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.967 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.872 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model cost 0.749 seconds.
+Prefix dict has been built successfully.
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model cost 0.837 seconds.
+Prefix dict has been built successfully.
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.269 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.145 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.150 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.111 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.212 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.237 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.122 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.884 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.112 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.186 seconds.
+Prefix dict has been built successfully.
+
+Building TDF matrix:   0%|          | 4001/6634118 [00:05<1:45:21, 1048.84it/s]Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.702 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.702 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.206 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.783 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.692 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.814 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.958 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.980 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.837 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.728 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.103 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.015 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.024 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.036 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.840 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+
+Building TDF matrix:   0%|          | 20635/6634118 [00:05<18:00, 6122.28it/s] Loading model cost 0.957 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.768 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.948 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.757 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.120 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.697 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.735 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.933 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.144 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.690 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.945 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.265 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.730 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.839 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.689 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.738 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.855 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.977 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.306 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.871 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.683 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 1.259 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.898 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.691 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.682 seconds.
+Prefix dict has been built successfully.
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.895 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.692 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.692 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.949 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.212 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.835 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.072 seconds.
+Prefix dict has been built successfully.
+
+Building TDF matrix:   0%|          | 33001/6634118 [00:06<12:06, 9088.94it/s]Loading model cost 1.245 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.052 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.691 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.692 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.693 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.849 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.753 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.903 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.697 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.740 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.684 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.915 seconds.
+Prefix dict has been built successfully.
+
+Building TDF matrix:   1%|          | 47638/6634118 [00:06<08:21, 13125.69it/s]Loading model cost 1.172 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.951 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.692 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.928 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.129 seconds.
+Prefix dict has been built successfully.
+Loading model cost 0.934 seconds.
+Prefix dict has been built successfully.
+Loading model cost 1.044 seconds.
+Prefix dict has been built successfully.
+
+Building TDF matrix:   1%|          | 65001/6634118 [00:07<06:11, 17672.82it/s]
+...
+Building TDF matrix: 100%|██████████| 6634118/6634118 [03:07<00:00, 35456.73it/s]
+
+Building inverted index:   0%|          | 0/922066 [00:00<?, ?it/s]
+Building inverted index:   1%|          | 5663/922066 [00:00<01:20, 11324.33it/s]
+...
+Building inverted index: 100%|██████████| 922066/922066 [01:21<00:00, 11366.92it/s]
+Building prefix dict from the default dictionary ...
+Loading model from cache /tmp/jieba.cache
+Loading model cost 0.573 seconds.
+Prefix dict has been built successfully.
+Starting retrieval...
+
+=== evaluation result ===
+recall@10: 0.0686
+precision@10: 0.0125
+mrr@10: 0.0422
+hr@10: 0.0985
+recall@20: 0.1014
+precision@20: 0.0095
+mrr@20: 0.0450
+hr@20: 0.1402
+recall@50: 0.1509
+precision@50: 0.0062
+mrr@50: 0.0470
+hr@50: 0.2030
+recall@100: 0.2006
+precision@100: 0.0045
+mrr@100: 0.0478
+hr@100: 0.2622

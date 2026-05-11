@@ -1,0 +1,170 @@
+nohup: ignoring input
+W0421 14:09:13.042561 871657 site-packages/torch/distributed/run.py:792] 
+W0421 14:09:13.042561 871657 site-packages/torch/distributed/run.py:792] *****************************************
+W0421 14:09:13.042561 871657 site-packages/torch/distributed/run.py:792] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0421 14:09:13.042561 871657 site-packages/torch/distributed/run.py:792] *****************************************
+✅ 使用本地模型: ./model/meta-llama/Llama-3.2-3B
+✅ 使用本地模型: ./model/meta-llama/Llama-3.2-3B
+✅ 使用本地模型: ./model/meta-llama/Llama-3.2-3B
+✅ 使用本地模型: ./model/meta-llama/Llama-3.2-3B
+✅ 使用本地模型: ./model/meta-llama/Llama-3.2-3B
+✅ 使用本地模型: ./model/meta-llama/Llama-3.2-3B
+✅ 使用本地模型: ./model/meta-llama/Llama-3.2-3B
+✅ 使用本地模型: ./model/meta-llama/Llama-3.2-3B
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 70.98it/s]
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 71.14it/s]
+
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 72.46it/s]
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 72.41it/s]
+
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 71.69it/s]
+
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 72.55it/s]
+
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 73.78it/s]
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 71.10it/s]
+Starting training...
+
+  0%|          | 0/6480 [00:00<?, ?it/s]
+  0%|          | 1/6480 [00:01<3:01:36,  1.68s/it]
+  ...
+  5%|▌         | 324/6480 [05:05<1:20:02,  1.28it/s]
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+
+ 29%|██▊       | 2/7 [00:00<00:00, 15.71it/s][A
+
+ 57%|█████▋    | 4/7 [00:00<00:00,  9.42it/s][A
+
+ 86%|████████▌ | 6/7 [00:00<00:00,  7.76it/s][A
+
+100%|██████████| 7/7 [00:00<00:00,  7.83it/s][A
+
+                                             
+[A
+                                                    
+{'eval_loss': 0.5468779802322388, 'eval_runtime': 1.0261, 'eval_samples_per_second': 406.4, 'eval_steps_per_second': 6.822, 'epoch': 1.0}
+
+
+100%|██████████| 7/7 [00:00<00:00,  7.83it/s][A
+  5%|▌         | 324/6480 [05:06<1:20:02,  1.28it/s]
+
+                                             [A
+  5%|▌         | 325/6480 [05:08<2:08:44,  1.26s/it]
+  ...
+  8%|▊         | 500/6480 [07:52<1:31:59,  1.08it/s]
+                                                    
+{'loss': 0.7301, 'grad_norm': 3.633409261703491, 'learning_rate': 9.715724496426252e-05, 'epoch': 1.54}
+
+  8%|▊         | 500/6480 [07:52<1:31:59,  1.08it/s]
+  ...
+ 10%|█         | 648/6480 [10:12<1:18:37,  1.24it/s]
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+
+ 29%|██▊       | 2/7 [00:00<00:00, 15.60it/s][A
+
+ 57%|█████▋    | 4/7 [00:00<00:00,  9.39it/s][A
+
+ 86%|████████▌ | 6/7 [00:00<00:00,  7.76it/s][A
+
+100%|██████████| 7/7 [00:00<00:00,  7.83it/s][A
+                                                    
+
+                                             
+[A{'eval_loss': 0.5007753372192383, 'eval_runtime': 1.0254, 'eval_samples_per_second': 406.686, 'eval_steps_per_second': 6.827, 'epoch': 2.0}
+
+ 10%|█         | 648/6480 [10:13<1:18:37,  1.24it/s]
+
+100%|██████████| 7/7 [00:00<00:00,  7.83it/s][A
+
+                                             [A
+ 10%|█         | 649/6480 [10:14<2:06:09,  1.30s/it]
+ ...
+ 15%|█▌        | 972/6480 [15:20<1:13:34,  1.25it/s]
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+
+ 29%|██▊       | 2/7 [00:00<00:00, 15.73it/s][A
+
+ 57%|█████▋    | 4/7 [00:00<00:00,  9.44it/s][A
+
+ 86%|████████▌ | 6/7 [00:00<00:00,  7.78it/s][A
+
+100%|██████████| 7/7 [00:00<00:00,  7.85it/s][A
+                                                    
+
+                                             
+[A{'eval_loss': 0.5136165022850037, 'eval_runtime': 1.0228, 'eval_samples_per_second': 407.713, 'eval_steps_per_second': 6.844, 'epoch': 3.0}
+
+ 15%|█▌        | 972/6480 [15:21<1:13:34,  1.25it/s]
+
+100%|██████████| 7/7 [00:00<00:00,  7.85it/s][A
+
+                                             [A
+ 15%|█▌        | 973/6480 [15:22<1:55:03,  1.25s/it]
+ ...
+ 15%|█▌        | 1000/6480 [15:48<1:23:16,  1.10it/s]
+                                                     
+{'loss': 0.3836, 'grad_norm': 3.8488874435424805, 'learning_rate': 8.903508771929825e-05, 'epoch': 3.09}
+
+ 15%|█▌        | 1000/6480 [15:48<1:23:16,  1.10it/s]
+ ...
+ 20%|██        | 1296/6480 [20:28<1:08:56,  1.25it/s]
+
+  0%|          | 0/7 [00:00<?, ?it/s][A
+
+ 29%|██▊       | 2/7 [00:00<00:00, 15.62it/s][A
+
+ 57%|█████▋    | 4/7 [00:00<00:00,  9.37it/s][A
+
+ 86%|████████▌ | 6/7 [00:00<00:00,  7.73it/s][A
+
+100%|██████████| 7/7 [00:00<00:00,  7.79it/s][A
+                                                     
+
+                                             
+[A{'eval_loss': 0.7819629311561584, 'eval_runtime': 1.029, 'eval_samples_per_second': 405.267, 'eval_steps_per_second': 6.803, 'epoch': 4.0}
+
+ 20%|██        | 1296/6480 [20:29<1:08:56,  1.25it/s]
+
+100%|██████████| 7/7 [00:00<00:00,  7.79it/s][A
+
+                                             [A
+                                                     
+{'train_runtime': 1230.4514, 'train_samples_per_second': 672.306, 'train_steps_per_second': 5.266, 'train_loss': 0.47267684524441944, 'epoch': 4.0}
+
+ 20%|██        | 1296/6480 [20:31<1:08:56,  1.25it/s]
+ 20%|██        | 1296/6480 [20:31<1:22:04,  1.05it/s]
+
+
+  0%|          | 1/581 [00:00<01:07,  8.55it/s]
+  0%|          | 2/581 [00:00<01:09,  8.33it/s]
+  ...
+100%|██████████| 581/581 [01:07<00:00,  8.66it/s]
+
+Accuracy:   0.739823
+Macro F1:   0.712431
+Weighted F1:0.742423
+ROC-AUC:    0.803304
+PR-AUC:     0.662307

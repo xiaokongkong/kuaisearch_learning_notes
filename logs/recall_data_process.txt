@@ -1,0 +1,468 @@
+nohup: ignoring input
+Train queries: 287093
+Train qrels sessions: 287093
+Test queries: 8468
+Test qrels sessions: 8468
+Processing completed successfully.
+Loading queries...
+Loaded 287093 queries
+Loading relevance judgments (qrels)...
+Loaded qrels for 287093 queries
+Loading product corpus...
+Loaded 6634118 documents in corpus
+Building QA dataset for DPR training...
+Built 287093 QA samples
+Saving output to recall/data/train_dpr.json...
+Processing completed successfully.
+Number of input samples read: 287093
+Number of output lines written (positive samples): 663423
+Output file saved to: recall/data/docTquery_train_data.jsonl
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/modules.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c9f30d2e0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 19374f20-2558-4332-9b9e-1e4d1c1ee709)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/./modules.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/modules.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c9f2fdf40>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 4472b4b3-7538-4c2e-951b-4126f07d67d0)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/./modules.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/modules.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c9f2fdbe0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 1ef3b0d3-e08d-498d-b19e-bc0e0cb0463e)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/./modules.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/modules.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c9f313d90>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 55b62136-0930-4fba-9895-db4cf344af60)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/./modules.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/modules.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c9f313070>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 0967b806-253b-4b7d-9e08-9b8a089cfdd0)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/./modules.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/modules.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c9f3132b0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 41807dfc-75b7-45c5-b85f-6dca6ad78f91)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/./modules.json
+No sentence-transformers model found with name BAAI/bge-small-zh-v1.5. Creating a new one with mean pooling.
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/adapter_config.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c5be80400>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 0e786b85-9bc6-4311-820a-7b4587ed9e24)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/adapter_config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/adapter_config.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c5be806d0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 5294dcf2-99ee-4d1b-880e-1f617a48dd5a)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/adapter_config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/adapter_config.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c9f313c70>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 8a938ad2-fc63-4ca2-bb83-0b2019c24450)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/adapter_config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/adapter_config.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c9f313d90>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 2026a7d8-5b7c-4583-8c5c-1047b2a55856)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/adapter_config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/adapter_config.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c9f2fd6d0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 7f42852d-2620-47db-bfda-8af835bc4bb0)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/adapter_config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/adapter_config.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c9f2fd970>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: e84f46db-9482-46e8-8eea-e2a56cadd305)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/adapter_config.json
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/config.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c5be80b80>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 665177b2-e9db-4ac0-8072-600e6a5590ef)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/config.json
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/config.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c5be80e50>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 9eea8e0a-4756-46ef-94b1-f6cf7f5809ff)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/config.json
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/config.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c5be8d1c0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: cb5e4dd9-d28f-4547-8c36-60dd70ad404e)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/config.json
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/config.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c5be8d4f0>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: 141a2e01-8b47-4047-9732-0cbf03ea660e)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/config.json
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/config.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c5be8d820>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: e30ec9f9-379f-4c44-9d50-7397d2462a81)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/config.json
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /BAAI/bge-small-zh-v1.5/resolve/main/config.json (Caused by ConnectTimeoutError(<HTTPSConnection(host='huggingface.co', port=443) at 0x7f1c5be8db50>, 'Connection to huggingface.co timed out. (connect timeout=10)'))"), '(Request ID: ad847e9b-d0da-42f6-b872-df18ff6a3291)')' thrown while requesting HEAD https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/main/config.json
+2026-05-07 16:10:23,613 - modelscope - INFO - Got 13 files, start to download ...
+Preparing product texts...
+Number of valid items loaded: 6634118
+Example texts (first 5): ['【香榭丽舍】高级静奢风法式长款遮肉显瘦进口貂皮大衣', '福利金钻绒床边地毯防尘免洗', '三莎夏季舞蹈鞋女式网面广场舞蹈', '淡水珍珠项链正品纯珍珠项链天然淡水珍珠卡8米珠', '小象图案枕套（1对装45*70cm）']
+Attempting to load model: BAAI/bge-small-zh-v1.5
+❌ Direct load failed, starting download from ModelScope: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+⬇️ 使用 modelscope 下载模型: BAAI/bge-small-zh-v1.5 -> ./model/BAAI/bge-small-zh-v1.5
+Downloading Model from https://www.modelscope.cn to directory: /home/work/xx/kuaisearch/model/BAAI/bge-small-zh-v1.5
+
+Processing 13 items:   0%|          | 0.00/13.0 [00:00<?, ?it/s]
+
+Downloading [1_Pooling/config.json]:   0%|          | 0.00/190 [00:00<?, ?B/s][A
+
+
+Downloading [config.json]:   0%|          | 0.00/776 [00:00<?, ?B/s][A[ADownloading [config_sentence_transformers.json]:   0%|          | 0.00/124 [00:00<?, ?B/s][A[A[ADownloading [configuration.json]:   0%|          | 0.00/76.0 [00:00<?, ?B/s][A[A[A[A
+Downloading [model.safetensors]:   0%|          | 0.00/91.4M [00:00<?, ?B/s][A[A[A[A[A
+
+Downloading [modules.json]:   0%|          | 0.00/349 [00:00<?, ?B/s][A[A[A[A[A[A
+
+
+Downloading [pytorch_model.bin]:   0%|          | 0.00/91.4M [00:00<?, ?B/s][A[A[A[A[A[A[ADownloading [README.md]:   0%|          | 0.00/27.0k [00:00<?, ?B/s][A[A[A[A[A[A[A[A
+
+
+Downloading [config.json]: 100%|██████████| 776/776 [00:00<00:00, 5.17kB/s][A[A
+Downloading [config.json]: 100%|██████████| 776/776 [00:00<00:00, 5.15kB/s]Downloading [sentence_bert_config.json]:   0%|          | 0.00/52.0 [00:00<?, ?B/s][A[A
+Processing 13 items:   8%|▊         | 1.00/13.0 [00:00<00:01, 6.53it/s]Downloading [config_sentence_transformers.json]: 100%|██████████| 124/124 [00:00<00:00, 746B/s][A[A[A
+Downloading [config_sentence_transformers.json]: 100%|██████████| 124/124 [00:00<00:00, 745B/s]Downloading [special_tokens_map.json]:   0%|          | 0.00/125 [00:00<?, ?B/s][A[A[A
+
+
+Downloading [README.md]: 100%|██████████| 27.0k/27.0k [00:00<00:00, 168kB/s][A[A[A[A[A[A[A[A
+Downloading [README.md]: 100%|██████████| 27.0k/27.0k [00:00<00:00, 168kB/s]
+
+
+Downloading [modules.json]: 100%|██████████| 349/349 [00:00<00:00, 2.08kB/s][A[A[A[A[A[A
+Downloading [modules.json]: 100%|██████████| 349/349 [00:00<00:00, 2.07kB/s]
+
+
+Downloading [tokenizer.json]:   0%|          | 0.00/429k [00:00<?, ?B/s][A[A[A[A[A[ADownloading [configuration.json]: 100%|██████████| 76.0/76.0 [00:00<00:00, 436B/s][A[A[A[ADownloading [tokenizer_config.json]:   0%|          | 0.00/367 [00:00<?, ?B/s][A[A[A[A[A[A[A[A
+Downloading [configuration.json]: 100%|██████████| 76.0/76.0 [00:00<00:00, 435B/s]
+Downloading [vocab.txt]:   0%|          | 0.00/107k [00:00<?, ?B/s][A[A[A[A
+
+Downloading [1_Pooling/config.json]: 100%|██████████| 190/190 [00:00<00:00, 994B/s][A
+Downloading [1_Pooling/config.json]: 100%|██████████| 190/190 [00:00<00:00, 993B/s]Downloading [pytorch_model.bin]:   1%|          | 1.00M/91.4M [00:00<00:20, 4.56MB/s][A[A[A[A[A[A[A
+
+
+Downloading [sentence_bert_config.json]: 100%|██████████| 52.0/52.0 [00:00<00:00, 297B/s][A[ADownloading [tokenizer_config.json]: 100%|██████████| 367/367 [00:00<00:00, 2.44kB/s][A[A[A[A[A[A[A[A
+Downloading [tokenizer_config.json]: 100%|██████████| 367/367 [00:00<00:00, 2.44kB/s]
+
+Downloading [sentence_bert_config.json]: 100%|██████████| 52.0/52.0 [00:00<00:00, 295B/s]
+
+Processing 13 items:  54%|█████▍    | 7.00/13.0 [00:00<00:00, 23.5it/s]Downloading [special_tokens_map.json]: 100%|██████████| 125/125 [00:00<00:00, 745B/s][A[A[A
+Downloading [special_tokens_map.json]: 100%|██████████| 125/125 [00:00<00:00, 744B/s]Downloading [pytorch_model.bin]:   8%|▊         | 7.00M/91.4M [00:00<00:03, 26.6MB/s][A[A[A[A[A[A[A
+Downloading [model.safetensors]:   1%|          | 1.00M/91.4M [00:00<00:31, 3.00MB/s][A[A[A[A[ADownloading [vocab.txt]: 100%|██████████| 107k/107k [00:00<00:00, 543kB/s][A[A[A[A
+Downloading [vocab.txt]: 100%|██████████| 107k/107k [00:00<00:00, 542kB/s]
+
+
+Downloading [tokenizer.json]: 100%|██████████| 429k/429k [00:00<00:00, 2.05MB/s][A[A[A[A[A[A
+Downloading [tokenizer.json]: 100%|██████████| 429k/429k [00:00<00:00, 2.04MB/s]Downloading [pytorch_model.bin]:  15%|█▌        | 14.0M/91.4M [00:00<00:01, 42.1MB/s][A[A[A[A[A[A[A
+Downloading [model.safetensors]:   9%|▉         | 8.00M/91.4M [00:00<00:04, 21.1MB/s][A[A[A[A[A
+
+
+Downloading [pytorch_model.bin]:  23%|██▎       | 21.0M/91.4M [00:00<00:01, 43.6MB/s][A[A[A[A[A[A[A
+Downloading [model.safetensors]:  18%|█▊        | 16.0M/91.4M [00:00<00:02, 35.5MB/s][A[A[A[A[A
+
+
+Downloading [pytorch_model.bin]:  32%|███▏      | 29.0M/91.4M [00:00<00:01, 53.4MB/s][A[A[A[A[A[A[A
+Downloading [model.safetensors]:  25%|██▌       | 23.0M/91.4M [00:00<00:01, 45.4MB/s][A[A[A[A[A
+
+
+Downloading [pytorch_model.bin]:  39%|███▉      | 36.0M/91.4M [00:00<00:01, 55.0MB/s][A[A[A[A[A[A[A
+Downloading [model.safetensors]:  32%|███▏      | 29.0M/91.4M [00:00<00:01, 47.2MB/s][A[A[A[A[A
+
+
+Downloading [pytorch_model.bin]:  48%|████▊     | 44.0M/91.4M [00:00<00:00, 62.4MB/s][A[A[A[A[A[A[A
+Downloading [model.safetensors]:  39%|███▉      | 36.0M/91.4M [00:00<00:01, 46.9MB/s][A[A[A[A[A
+
+
+Downloading [pytorch_model.bin]:  56%|█████▌    | 51.0M/91.4M [00:01<00:00, 58.0MB/s][A[A[A[A[A[A[A
+Downloading [model.safetensors]:  48%|████▊     | 44.0M/91.4M [00:01<00:00, 50.9MB/s][A[A[A[A[A
+
+
+Downloading [pytorch_model.bin]:  62%|██████▏   | 57.0M/91.4M [00:01<00:00, 57.0MB/s][A[A[A[A[A[A[A
+
+
+Downloading [pytorch_model.bin]:  72%|███████▏  | 66.0M/91.4M [00:01<00:00, 65.3MB/s][A[A[A[A[A[A[A
+Downloading [model.safetensors]:  55%|█████▍    | 50.0M/91.4M [00:01<00:00, 45.2MB/s][A[A[A[A[A
+Downloading [model.safetensors]:  60%|██████    | 55.0M/91.4M [00:01<00:00, 46.6MB/s][A[A[A[A[A
+
+
+Downloading [pytorch_model.bin]:  80%|███████▉  | 73.0M/91.4M [00:01<00:00, 50.9MB/s][A[A[A[A[A[A[A
+Downloading [model.safetensors]:  66%|██████▌   | 60.0M/91.4M [00:01<00:00, 45.8MB/s][A[A[A[A[A
+Downloading [model.safetensors]:  73%|███████▎  | 67.0M/91.4M [00:01<00:00, 52.4MB/s][A[A[A[A[A
+Downloading [model.safetensors]:  80%|███████▉  | 73.0M/91.4M [00:01<00:00, 49.7MB/s][A[A[A[A[A
+
+
+Downloading [pytorch_model.bin]:  86%|████████▋ | 79.0M/91.4M [00:01<00:00, 38.9MB/s][A[A[A[A[A[A[A
+Downloading [model.safetensors]:  86%|████████▋ | 79.0M/91.4M [00:01<00:00, 52.5MB/s][A[A[A[A[A
+
+
+Downloading [pytorch_model.bin]:  92%|█████████▏| 84.0M/91.4M [00:01<00:00, 37.0MB/s][A[A[A[A[A[A[A
+Downloading [model.safetensors]:  93%|█████████▎| 85.0M/91.4M [00:02<00:00, 50.6MB/s][A[A[A[A[A
+
+
+Downloading [pytorch_model.bin]:  97%|█████████▋| 89.0M/91.4M [00:02<00:00, 36.3MB/s][A[A[A[A[A[A[A
+Downloading [model.safetensors]:  98%|█████████▊| 90.0M/91.4M [00:02<00:00, 44.3MB/s][A[A[A[A[A
+Downloading [pytorch_model.bin]: 100%|██████████| 91.4M/91.4M [00:02<00:00, 43.7MB/s]
+
+Processing 13 items:  92%|█████████▏| 12.0/13.0 [00:02<00:00, 4.67it/s]
+Downloading [model.safetensors]: 100%|██████████| 91.4M/91.4M [00:02<00:00, 43.6MB/s]
+
+Processing 13 items: 100%|██████████| 13.0/13.0 [00:02<00:00, 5.89it/s]
+2026-05-07 16:10:25,822 - modelscope - INFO - Download model 'BAAI/bge-small-zh-v1.5' successfully.
+2026-05-07 16:10:25,822 - modelscope - INFO - Target directory already exists, skipping creation.
+✅ 模型下载完成: ./model/BAAI/bge-small-zh-v1.5
+✅ Model downloaded and loaded from ModelScope
+Ready for text encoding...
+
+Batches:   0%|          | 0/25915 [00:00<?, ?it/s]
+...
+Batches: 100%|██████████| 25915/25915 [10:50<00:00, 39.84it/s] 
+Embedding generation complete. Shape: (6634118, 512)
+Embeddings saved to: recall/data/embeddings/item_emb_512.npy
+All processing completed successfully.
+Sampling a subset of 1048576 / 6634118 for training
+Clustering 1048576 points in 512D to 512 clusters, redo 1 times, 50 iterations
+  Preprocessing in 3.36 s
+  Iteration 0 (27.19 s, search 27.08 s): objective=714022 imbalance=1.633 nsplit=0       
+  Iteration 1 (54.82 s, search 54.61 s): objective=429747 imbalance=1.401 nsplit=0       
+  Iteration 2 (82.65 s, search 82.36 s): objective=415136 imbalance=1.322 nsplit=0       
+  Iteration 3 (110.38 s, search 110.04 s): objective=409113 imbalance=1.285 nsplit=0       
+  Iteration 4 (137.75 s, search 137.30 s): objective=405758 imbalance=1.266 nsplit=0       
+  Iteration 5 (165.20 s, search 164.68 s): objective=403873 imbalance=1.258 nsplit=0       
+  Iteration 6 (192.46 s, search 191.86 s): objective=402644 imbalance=1.254 nsplit=0       
+  Iteration 7 (219.78 s, search 219.12 s): objective=401748 imbalance=1.252 nsplit=0       
+  Iteration 8 (247.71 s, search 246.98 s): objective=401114 imbalance=1.251 nsplit=0       
+  Iteration 9 (275.15 s, search 274.34 s): objective=400660 imbalance=1.250 nsplit=0       
+  Iteration 10 (302.86 s, search 301.99 s): objective=400288 imbalance=1.251 nsplit=0       
+  Iteration 11 (330.31 s, search 329.37 s): objective=399909 imbalance=1.252 nsplit=0       
+  Iteration 12 (358.02 s, search 357.03 s): objective=399614 imbalance=1.253 nsplit=0       
+  Iteration 13 (385.49 s, search 384.41 s): objective=399359 imbalance=1.254 nsplit=0       
+  Iteration 14 (412.86 s, search 411.75 s): objective=399154 imbalance=1.255 nsplit=0       
+  Iteration 15 (439.89 s, search 438.73 s): objective=399004 imbalance=1.256 nsplit=0       
+  Iteration 16 (467.69 s, search 466.49 s): objective=398861 imbalance=1.257 nsplit=0       
+  Iteration 17 (494.99 s, search 493.72 s): objective=398713 imbalance=1.258 nsplit=0       
+  Iteration 18 (522.49 s, search 521.18 s): objective=398577 imbalance=1.259 nsplit=0       
+  Iteration 19 (549.64 s, search 548.26 s): objective=398450 imbalance=1.258 nsplit=0       
+  Iteration 20 (577.87 s, search 576.43 s): objective=398383 imbalance=1.259 nsplit=0       
+  Iteration 21 (604.93 s, search 603.44 s): objective=398341 imbalance=1.259 nsplit=0       
+  Iteration 22 (632.03 s, search 630.50 s): objective=398304 imbalance=1.259 nsplit=0       
+  Iteration 23 (659.49 s, search 657.84 s): objective=398272 imbalance=1.259 nsplit=0       
+  Iteration 24 (686.84 s, search 685.14 s): objective=398250 imbalance=1.259 nsplit=0       
+  Iteration 25 (714.19 s, search 712.45 s): objective=398236 imbalance=1.259 nsplit=0       
+  Iteration 26 (741.17 s, search 739.37 s): objective=398216 imbalance=1.259 nsplit=0       
+  Iteration 27 (768.50 s, search 766.61 s): objective=398203 imbalance=1.259 nsplit=0       
+  Iteration 28 (795.55 s, search 793.61 s): objective=398186 imbalance=1.259 nsplit=0       
+  Iteration 29 (822.69 s, search 820.70 s): objective=398173 imbalance=1.259 nsplit=0       
+  Iteration 30 (849.86 s, search 847.82 s): objective=398160 imbalance=1.259 nsplit=0       
+  Iteration 31 (877.17 s, search 875.07 s): objective=398152 imbalance=1.259 nsplit=0       
+  Iteration 32 (904.49 s, search 902.32 s): objective=398144 imbalance=1.259 nsplit=0       
+  Iteration 33 (932.23 s, search 930.01 s): objective=398137 imbalance=1.259 nsplit=0       
+  Iteration 34 (959.44 s, search 957.16 s): objective=398131 imbalance=1.259 nsplit=0       
+  Iteration 35 (986.63 s, search 984.29 s): objective=398122 imbalance=1.259 nsplit=0       
+  Iteration 36 (1014.04 s, search 1011.64 s): objective=398115 imbalance=1.258 nsplit=0       
+  Iteration 37 (1041.16 s, search 1038.68 s): objective=398106 imbalance=1.258 nsplit=0       
+  Iteration 38 (1068.50 s, search 1065.96 s): objective=398098 imbalance=1.258 nsplit=0       
+  Iteration 39 (1095.26 s, search 1092.68 s): objective=398082 imbalance=1.258 nsplit=0       
+  Iteration 40 (1122.33 s, search 1119.69 s): objective=398067 imbalance=1.258 nsplit=0       
+  Iteration 41 (1149.52 s, search 1146.82 s): objective=398050 imbalance=1.258 nsplit=0       
+  Iteration 42 (1177.18 s, search 1174.41 s): objective=398032 imbalance=1.258 nsplit=0       
+  Iteration 43 (1204.52 s, search 1201.70 s): objective=398019 imbalance=1.259 nsplit=0       
+  Iteration 44 (1231.92 s, search 1229.05 s): objective=398011 imbalance=1.259 nsplit=0       
+  Iteration 45 (1259.17 s, search 1256.25 s): objective=398004 imbalance=1.259 nsplit=0       
+  Iteration 46 (1286.50 s, search 1283.53 s): objective=397996 imbalance=1.259 nsplit=0       
+  Iteration 47 (1314.18 s, search 1311.15 s): objective=397991 imbalance=1.259 nsplit=0       
+  Iteration 48 (1341.63 s, search 1338.55 s): objective=397985 imbalance=1.259 nsplit=0       
+  Iteration 49 (1368.92 s, search 1365.79 s): objective=397981 imbalance=1.260 nsplit=0       
+Sampling a subset of 1048576 / 6634118 for training
+Clustering 1048576 points in 512D to 512 clusters, redo 1 times, 50 iterations
+  Preprocessing in 2.96 s
+  Iteration 0 (27.36 s, search 27.26 s): objective=463585 imbalance=71.321 nsplit=0       
+  Iteration 1 (55.02 s, search 54.87 s): objective=360765 imbalance=4.240 nsplit=0       
+  Iteration 2 (82.43 s, search 82.22 s): objective=347393 imbalance=2.255 nsplit=0       
+  Iteration 3 (109.95 s, search 109.68 s): objective=340719 imbalance=1.865 nsplit=0       
+  Iteration 4 (137.24 s, search 136.90 s): objective=337248 imbalance=1.712 nsplit=0       
+  Iteration 5 (164.74 s, search 164.34 s): objective=335322 imbalance=1.630 nsplit=0       
+  Iteration 6 (191.92 s, search 191.46 s): objective=334000 imbalance=1.583 nsplit=0       
+  Iteration 7 (219.08 s, search 218.58 s): objective=333111 imbalance=1.555 nsplit=0       
+  Iteration 8 (246.76 s, search 246.17 s): objective=332483 imbalance=1.537 nsplit=0       
+  Iteration 9 (274.64 s, search 274.00 s): objective=332018 imbalance=1.525 nsplit=0       
+  Iteration 10 (302.01 s, search 301.31 s): objective=331692 imbalance=1.517 nsplit=0       
+  Iteration 11 (329.34 s, search 328.59 s): objective=331489 imbalance=1.511 nsplit=0       
+  Iteration 12 (356.69 s, search 355.90 s): objective=331343 imbalance=1.507 nsplit=0       
+  Iteration 13 (383.84 s, search 382.99 s): objective=331225 imbalance=1.504 nsplit=0       
+  Iteration 14 (411.26 s, search 410.36 s): objective=331121 imbalance=1.501 nsplit=0       
+  Iteration 15 (438.34 s, search 437.40 s): objective=331004 imbalance=1.500 nsplit=0       
+  Iteration 16 (465.68 s, search 464.69 s): objective=330901 imbalance=1.500 nsplit=0       
+  Iteration 17 (492.82 s, search 491.75 s): objective=330814 imbalance=1.500 nsplit=0       
+  Iteration 18 (520.16 s, search 519.04 s): objective=330735 imbalance=1.501 nsplit=0       
+  Iteration 19 (547.35 s, search 546.17 s): objective=330649 imbalance=1.501 nsplit=0       
+  Iteration 20 (574.64 s, search 573.40 s): objective=330574 imbalance=1.500 nsplit=0       
+  Iteration 21 (602.38 s, search 601.09 s): objective=330491 imbalance=1.498 nsplit=0       
+  Iteration 22 (629.46 s, search 628.11 s): objective=330413 imbalance=1.497 nsplit=0       
+  Iteration 23 (656.65 s, search 655.25 s): objective=330338 imbalance=1.496 nsplit=0       
+  Iteration 24 (684.50 s, search 683.02 s): objective=330270 imbalance=1.495 nsplit=0       
+  Iteration 25 (711.81 s, search 710.29 s): objective=330209 imbalance=1.494 nsplit=0       
+  Iteration 26 (739.35 s, search 737.78 s): objective=330161 imbalance=1.492 nsplit=0       
+  Iteration 27 (766.64 s, search 765.00 s): objective=330121 imbalance=1.492 nsplit=0       
+  Iteration 28 (794.06 s, search 792.35 s): objective=330089 imbalance=1.492 nsplit=0       
+  Iteration 29 (821.31 s, search 819.55 s): objective=330061 imbalance=1.492 nsplit=0       
+  Iteration 30 (849.05 s, search 847.20 s): objective=330035 imbalance=1.493 nsplit=0       
+  Iteration 31 (876.20 s, search 874.28 s): objective=330010 imbalance=1.493 nsplit=0       
+  Iteration 32 (903.83 s, search 901.83 s): objective=329994 imbalance=1.493 nsplit=0       
+  Iteration 33 (930.89 s, search 928.84 s): objective=329981 imbalance=1.493 nsplit=0       
+  Iteration 34 (958.66 s, search 956.54 s): objective=329964 imbalance=1.493 nsplit=0       
+  Iteration 35 (985.71 s, search 983.54 s): objective=329944 imbalance=1.492 nsplit=0       
+  Iteration 36 (1013.24 s, search 1011.01 s): objective=329919 imbalance=1.491 nsplit=0       
+  Iteration 37 (1040.29 s, search 1037.98 s): objective=329896 imbalance=1.491 nsplit=0       
+  Iteration 38 (1067.69 s, search 1065.29 s): objective=329876 imbalance=1.491 nsplit=0       
+  Iteration 39 (1094.90 s, search 1092.44 s): objective=329856 imbalance=1.491 nsplit=0       
+  Iteration 40 (1121.69 s, search 1119.18 s): objective=329843 imbalance=1.491 nsplit=0       
+  Iteration 41 (1148.98 s, search 1146.39 s): objective=329834 imbalance=1.492 nsplit=0       
+  Iteration 42 (1176.25 s, search 1173.61 s): objective=329822 imbalance=1.492 nsplit=0       
+  Iteration 43 (1203.30 s, search 1200.59 s): objective=329807 imbalance=1.493 nsplit=0       
+  Iteration 44 (1230.49 s, search 1227.70 s): objective=329796 imbalance=1.493 nsplit=0       
+  Iteration 45 (1258.08 s, search 1255.22 s): objective=329792 imbalance=1.493 nsplit=0       
+  Iteration 46 (1285.00 s, search 1282.09 s): objective=329791 imbalance=1.493 nsplit=0       
+  Iteration 47 (1312.44 s, search 1309.45 s): objective=329789 imbalance=1.494 nsplit=0       
+  Iteration 48 (1339.69 s, search 1336.62 s): objective=329789 imbalance=1.494 nsplit=0       
+  Iteration 49 (1366.85 s, search 1363.72 s): objective=329787 imbalance=1.494 nsplit=0       
+Sampling a subset of 1048576 / 6634118 for training
+Clustering 1048576 points in 512D to 512 clusters, redo 1 times, 50 iterations
+  Preprocessing in 2.90 s
+  Iteration 0 (28.21 s, search 26.95 s): objective=328554 imbalance=378.396 nsplit=6       
+  Iteration 1 (55.52 s, search 54.18 s): objective=320146 imbalance=46.167 nsplit=1       
+  Iteration 2 (82.57 s, search 81.17 s): objective=306123 imbalance=5.172 nsplit=0       
+  Iteration 3 (109.92 s, search 108.46 s): objective=299649 imbalance=2.922 nsplit=0       
+  Iteration 4 (137.05 s, search 135.54 s): objective=296195 imbalance=2.328 nsplit=0       
+  Iteration 5 (164.32 s, search 162.78 s): objective=294029 imbalance=2.052 nsplit=0       
+  Iteration 6 (191.28 s, search 189.70 s): objective=292544 imbalance=1.912 nsplit=0       
+  Iteration 7 (218.31 s, search 216.68 s): objective=291492 imbalance=1.832 nsplit=0       
+  Iteration 8 (245.53 s, search 243.85 s): objective=290728 imbalance=1.781 nsplit=0       
+  Iteration 9 (272.38 s, search 270.65 s): objective=290185 imbalance=1.749 nsplit=0       
+  Iteration 10 (299.61 s, search 297.84 s): objective=289796 imbalance=1.726 nsplit=0       
+  Iteration 11 (326.76 s, search 324.93 s): objective=289507 imbalance=1.708 nsplit=0       
+  Iteration 12 (354.32 s, search 352.43 s): objective=289287 imbalance=1.695 nsplit=0       
+  Iteration 13 (381.51 s, search 379.56 s): objective=289115 imbalance=1.684 nsplit=0       
+  Iteration 14 (408.94 s, search 406.94 s): objective=288944 imbalance=1.674 nsplit=0       
+  Iteration 15 (436.08 s, search 434.02 s): objective=288805 imbalance=1.668 nsplit=0       
+  Iteration 16 (463.67 s, search 461.54 s): objective=288696 imbalance=1.664 nsplit=0       
+  Iteration 17 (490.98 s, search 488.79 s): objective=288601 imbalance=1.659 nsplit=0       
+  Iteration 18 (518.23 s, search 515.97 s): objective=288516 imbalance=1.654 nsplit=0       
+  Iteration 19 (545.71 s, search 543.42 s): objective=288435 imbalance=1.648 nsplit=0       
+  Iteration 20 (572.87 s, search 570.52 s): objective=288356 imbalance=1.643 nsplit=0       
+  Iteration 21 (600.38 s, search 597.97 s): objective=288295 imbalance=1.639 nsplit=0       
+  Iteration 22 (627.76 s, search 625.31 s): objective=288254 imbalance=1.638 nsplit=0       
+  Iteration 23 (655.31 s, search 652.78 s): objective=288218 imbalance=1.637 nsplit=0       
+  Iteration 24 (682.61 s, search 680.03 s): objective=288177 imbalance=1.635 nsplit=0       
+  Iteration 25 (709.93 s, search 707.30 s): objective=288142 imbalance=1.635 nsplit=0       
+  Iteration 26 (737.13 s, search 734.43 s): objective=288113 imbalance=1.635 nsplit=0       
+  Iteration 27 (764.71 s, search 761.97 s): objective=288089 imbalance=1.635 nsplit=0       
+  Iteration 28 (792.00 s, search 789.20 s): objective=288069 imbalance=1.636 nsplit=0       
+  Iteration 29 (819.41 s, search 816.56 s): objective=288052 imbalance=1.637 nsplit=0       
+  Iteration 30 (846.24 s, search 843.33 s): objective=288037 imbalance=1.639 nsplit=0       
+  Iteration 31 (873.14 s, search 870.19 s): objective=288020 imbalance=1.640 nsplit=0       
+  Iteration 32 (900.31 s, search 897.30 s): objective=288004 imbalance=1.642 nsplit=0       
+  Iteration 33 (927.67 s, search 924.62 s): objective=287986 imbalance=1.644 nsplit=0       
+  Iteration 34 (955.02 s, search 951.91 s): objective=287966 imbalance=1.645 nsplit=0       
+  Iteration 35 (982.33 s, search 979.16 s): objective=287953 imbalance=1.646 nsplit=0       
+  Iteration 36 (1009.62 s, search 1006.40 s): objective=287940 imbalance=1.647 nsplit=0       
+  Iteration 37 (1036.84 s, search 1033.56 s): objective=287927 imbalance=1.649 nsplit=0       
+  Iteration 38 (1064.35 s, search 1061.00 s): objective=287911 imbalance=1.650 nsplit=0       
+  Iteration 39 (1091.79 s, search 1088.39 s): objective=287897 imbalance=1.651 nsplit=0       
+  Iteration 40 (1119.11 s, search 1115.64 s): objective=287884 imbalance=1.652 nsplit=0       
+  Iteration 41 (1146.08 s, search 1142.57 s): objective=287870 imbalance=1.652 nsplit=0       
+  Iteration 42 (1172.97 s, search 1169.40 s): objective=287856 imbalance=1.653 nsplit=0       
+  Iteration 43 (1200.23 s, search 1196.59 s): objective=287846 imbalance=1.653 nsplit=0       
+  Iteration 44 (1227.65 s, search 1223.95 s): objective=287838 imbalance=1.654 nsplit=0       
+  Iteration 45 (1255.34 s, search 1251.58 s): objective=287833 imbalance=1.654 nsplit=0       
+  Iteration 46 (1282.70 s, search 1278.88 s): objective=287829 imbalance=1.655 nsplit=0       
+  Iteration 47 (1310.22 s, search 1306.36 s): objective=287822 imbalance=1.655 nsplit=0       
+  Iteration 48 (1337.42 s, search 1333.50 s): objective=287815 imbalance=1.656 nsplit=0       
+  Iteration 49 (1364.88 s, search 1360.89 s): objective=287810 imbalance=1.657 nsplit=0       
+data.shape: (6634118, 512)
+(6634118, 512)
+(6634118, 512)
+(6634118, 512)
+(512, 512)
+torch.Size([6634118, 3])
+
+  0%|          | 0/414633 [00:00<?, ?it/s]
+
+  0%|          | 1/414633 [00:00<87:33:23,  1.32it/s]
+  ...
+100%|██████████| 414633/414633 [13:04<00:00, 528.55it/s]
+dedup_dim_array.shape: torch.Size([6634118]), corpus_ids.shape: torch.Size([6634118, 4])
+[main] Loading corpus_ids...
+[main] corpus_ids shape: (6634118, 4)
+[main] Loading corpus texts & item_ids...
+[load_corpus_texts_and_ids] Number of usable items = 6634118
+[main] Writing item2code JSON to recall/data/item_text_codes.json
+
+Processing item2code:   0%|          | 0/6634118 [00:00<?, ?it/s]
+...
+Processing item2code: 100%|██████████| 6634118/6634118 [00:10<00:00, 642278.52it/s]
+[main] Item-to-code mapping completed.
+[main] Building item_id -> index mapping...
+[main] itemid2idx mapping size = 6634118
+[train] Loading queries from recall/data/train.queries.tsv ...
+[load_queries] Total queries loaded = 287093
+[train] Reading qrels and collecting records...
+
+Processing qrels (train): 0it [00:00, ?it/s]
+Processing qrels (train): 26960it [00:00, 269578.40it/s]
+Processing qrels (train): 57066it [00:00, 288087.25it/s]
+Processing qrels (train): 88505it [00:00, 300090.81it/s]
+Processing qrels (train): 120698it [00:00, 308707.27it/s]
+Processing qrels (train): 153197it [00:00, 314572.64it/s]
+Processing qrels (train): 186108it [00:00, 319510.37it/s]
+Processing qrels (train): 219461it [00:00, 324088.36it/s]
+Processing qrels (train): 252877it [00:00, 327288.47it/s]
+Processing qrels (train): 286396it [00:00, 329755.91it/s]
+Processing qrels (train): 319944it [00:01, 331520.17it/s]
+Processing qrels (train): 353781it [00:01, 333612.96it/s]
+Processing qrels (train): 387888it [00:01, 335877.37it/s]
+Processing qrels (train): 421962it [00:01, 337347.81it/s]
+Processing qrels (train): 456358it [00:01, 339340.91it/s]
+Processing qrels (train): 490538it [00:01, 340079.79it/s]
+Processing qrels (train): 524546it [00:01, 338826.03it/s]
+Processing qrels (train): 558627it [00:01, 339417.03it/s]
+Processing qrels (train): 592570it [00:01, 338516.13it/s]
+Processing qrels (train): 626423it [00:01, 336676.59it/s]
+Processing qrels (train): 660094it [00:02, 333732.68it/s]
+Processing qrels (train): 663423it [00:02, 328862.74it/s]
+[train] Statistics - Total: 663423, Written: 663423, Skipped (non-relevant): 0, Skipped (no query): 0, Skipped (no item): 0
+[test] Loading queries from recall/data/test.queries.tsv ...
+[load_queries] Total queries loaded = 8468
+[test] Reading qrels and collecting records...
+
+Processing qrels (test): 0it [00:00, ?it/s]
+Processing qrels (test): 18805it [00:00, 317619.79it/s]
+[test] Statistics - Total: 18805, Written: 8468, Skipped (non-relevant): 0, Skipped (no query): 0, Skipped (no item): 0
+
+============================================================
+Starting Data Processing Pipeline
+Start time: 2026-05-07 16:04:06
+============================================================
+
+============================================================
+Step: 1. Process raw data (process.py)
+Time: 2026-05-07 16:04:06
+Script: recall/data/process.py
+============================================================
+
+
+✅ 1. Process raw data (process.py) completed successfully
+
+
+============================================================
+Step: 2. Build DPR training data (build_dpr.py)
+Time: 2026-05-07 16:04:11
+Script: recall/data/build_dpr.py
+============================================================
+
+
+✅ 2. Build DPR training data (build_dpr.py) completed successfully
+
+
+============================================================
+Step: 3. Construct docTquery data (construct_i2q.py)
+Time: 2026-05-07 16:05:25
+Script: recall/data/construct_i2q.py
+============================================================
+
+
+✅ 3. Construct docTquery data (construct_i2q.py) completed successfully
+
+
+============================================================
+Step: 4. Prepare product title embeddings (title_embedding_prepare.py)
+Time: 2026-05-07 16:05:31
+Script: recall/data/title_embedding_prepare.py
+============================================================
+
+
+✅ 4. Prepare product title embeddings (title_embedding_prepare.py) completed successfully
+
+
+============================================================
+Step: 5. FAISS K-means quantization (faiss_kmeans_quantize.py)
+Time: 2026-05-07 16:27:20
+Script: recall/data/faiss_kmeans_quantize.py
+============================================================
+
+
+✅ 5. FAISS K-means quantization (faiss_kmeans_quantize.py) completed successfully
+
+
+============================================================
+Step: 6. Build query-code mappings (process4gr.py)
+Time: 2026-05-07 18:03:10
+Script: recall/data/process4gr.py
+============================================================
+
+
+✅ 6. Build query-code mappings (process4gr.py) completed successfully
+
+
+============================================================
+Pipeline Execution Complete
+Completion time: 2026-05-07 18:04:32
+Successful steps: 6/6
+✅ All steps completed successfully!
+============================================================
+

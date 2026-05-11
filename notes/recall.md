@@ -671,16 +671,118 @@ item_code.pt
 训练完毕后保存模型
 评估
 	传参有 test 数据集、trie_processor
-  """ [{"text": query1, "output": [code_str1, code_str2]}] """
+  """ [{"text": query1, "output": [code_str1, code_str2]}]
+      output 里每条都是像 "329 218 208 3" 的 code 字符串，不是 item_id """
   input_ids 是把 query_text 进行 tokenizer 后得到的 query 的 token 序列 
-  labels 就是 [code_str1, code_str2] 
+  labels 就是 [code_str1, code_str2]（code 字符串列表，不是 doc_id）
   对每个 batch 做受约束生成
-  	batch_beams = model.generate(xx), 参数：num_beams=50、num_return_sequences=50 等。也就是每个 query 生成 top-50 候选 code。
+  	batch_beams = model.generate(xx), 参数：num_beams=50、num_return_sequences=50 等。也就是每个 query 生成 top-50 候选 code 序列（token ids）。
     同时遍历 batch_beams 和 labels
-    	对 label 去重，得到 rel_set
-    	把 beam 解码成字符串 rank_list
-      用 rel_set 和 rank_list 进行 hits@k、recall@k 的计算
+    	对 label 去重，得到 rel_set（一组 code 字符串）
+    	把 beam 用 tokenizer.batch_decode 解码成字符串 rank_list（同样是 code 字符串，例如 "329 218 208 3"）
+      用 rel_set 和 rank_list 进行 hits@k、recall@k 的计算（集合字符串比较）
+
+⚠️ 注意：整个评估流程在 code 空间里完成，**没有 code → item_id 的反查**。代码里变量名
+   `doc_ids = model.generate(...)`（trainer.py）和注释 `# rank_list: ["docid1", "docid2", ...]`
+   （train.py）只是命名习惯，实际存的都是 code 字符串。
+   后果：
+   - 多个 item 被量化到同一个 code（`item_code.pt` 里 dup>0 的行），评估时会被当成同一条命中。
+   - 指标衡量的是"生成的 code 是否落在该 query 对应商品的 code 集合里"，而不是"商品 id 是否命中"。
+   - 如果要拿到真正的 item_id 级召回，需要在 decode 之后再做一次 `code → [item_ids]` 的反向查表。
 ```
 
 
+
+## 实验记录
+
+### 指标汇总
+
+| 方法                 | Recall@10  | MRR@10     | Recall@20  | MRR@20     | Recall@50  | MRR@50     | Recall@100 | MRR@100    |
+| -------------------- | ---------- | ---------- | ---------- | ---------- | ---------- | ---------- | ---------- | ---------- |
+| BM25                 | 0.0686     | 0.0422     | 0.1014     | 0.0450     | 0.1509     | 0.0470     | 0.2006     | 0.0478     |
+| DocT5Query           | **0.0779** | **0.0473** | **0.1138** | **0.0505** | **0.1767** | **0.0530** | **0.2343** | **0.0540** |
+| DPR (BERT 双塔)      | 0.0584     | 0.0371     | 0.0919     | 0.0401     | 0.1491     | 0.0424     | 0.2011     | 0.0433     |
+
+Generative Retrieval (GR / DSI) 的评测指标是 Hits@k / Recall@k，但**评估对象是 code 字符串，不是 item_id**：
+
+| 方法                   | Hits@10 | Recall@10 | Hits@20 | Recall@20 | Hits@50 | Recall@50 |
+| ---------------------- | ------- | --------- | ------- | --------- | ------- | --------- |
+| GR (mT5 + FAISS codes) | 0.0947  | 0.0611    | 0.1305  | 0.0867    | 0.1947  | 0.1307    |
+
+> ⚠️ **GR 指标不能直接和 BM25 / DocT5Query / DPR 比较**：
+> - 前三者是 `item_id` 级的召回：预测商品 id ∈ 真值 item_id 集合。
+> - GR 是 `code` 级的召回：预测 code 字符串（形如 `"329 218 208 3"`）∈ 真值商品对应的 code 集合；全流程没有 `code → item_id` 的反查。
+> - 多个不同商品被量化到同一个 code 时（`item_code.pt` 里 `dup > 0` 的行），GR 评估会把它们当成同一个命中，指标被天然高估。
+> - 真·端到端的 GR 召回，应该在生成 code 之后再做一步 `code → 候选 item_id 列表` 的反查，然后按 item_id 算 recall。这一步当前代码里没有。
+
+### BM25
+
+```py
+recall@10: 0.0686
+mrr@10: 0.0422
+recall@20: 0.1014
+mrr@20: 0.0450
+recall@50: 0.1509
+mrr@50: 0.0470
+recall@100: 0.2006
+mrr@100: 0.0478
+```
+
+### DocT5Query
+
+mT5-base 训练好 item→pseudo-query 生成器后，把每个商品的伪查询拼到 BM25 的索引文本里，再跑 BM25 评估：
+
+```py
+recall@10: 0.0779
+mrr@10: 0.0473
+recall@20: 0.1138
+mrr@20: 0.0505
+recall@50: 0.1767
+mrr@50: 0.0530
+recall@100: 0.2343
+mrr@100: 0.0540
+```
+
+比起纯 BM25：recall@100 从 0.2006 提升到 0.2343（+16.8%），主要来自"词面不匹配但语义相关"的 query（比如口语/别名/同义改写）被伪查询覆盖到。
+
+### DPR（BERT 双塔）
+
+```py
+=== MS MARCO evaluation metrics ===
+recall@10: 0.0584
+mrr@10: 0.0371
+recall@20: 0.0919
+mrr@20: 0.0401
+recall@50: 0.1491
+mrr@50: 0.0424
+recall@100: 0.2011
+mrr@100: 0.0433
+```
+
+> ⚠️ 训练尾部出现 NCCL `AllReduce` 600s 超时，但评估阶段（STEP 3）已完成并保留了完整指标。多卡通信不稳定可以降 world size 或增大 NCCL timeout。
+>
+> 观察：DPR 当前是 BERT-base 随机负样本 + in-batch negatives，没有做 hard negative mining / 向量归一化 / 温度系数，recall@100 (0.2011) 和纯 BM25 (0.2006) 接近但仍低于 DocT5Query，说明稠密召回在这个中文电商场景里潜力还没释放完。
+
+### Generative Retrieval (GR / DSI)
+
+mT5-base 学 query → [c0 c1 c2 dup] 的生成任务，解码时用 Trie + 数字 token 白名单强约束到合法 code 空间。
+
+**训练过程**（30 epoch，35624.6s ≈ 9h53m）：
+
+- `train_loss = 1.102`
+- `train_samples_per_second = 6139.78`
+- best eval loss：`2.1553` @ `checkpoint-213630`（epoch 30）
+- eval loss 每个 epoch 都在下降（3.08 → 2.16），没看到过拟合。
+
+**测试集指标**：
+
+```py
+Test metrics: {
+  'Hits@10': 0.0947, 'Recall@10': 0.0611,
+  'Hits@20': 0.1305, 'Recall@20': 0.0867,
+  'Hits@50': 0.1947, 'Recall@50': 0.1307
+}
+```
+
+数字本身是"code 级"的，不可和 BM25/DPR 的 item_id 级指标直接对比（见上面的 ⚠️）。要换算成可比的 item_id 级召回，需要在 `model.generate` 输出后补一步 `code → item_id 列表` 的反查——当前 `recall/GR/train.py` 和 `recall/GR/trainer.py` 里都没做。
 

@@ -1,0 +1,162 @@
+nohup: ignoring input
+W0421 12:24:24.874308 870046 site-packages/torch/distributed/run.py:792] 
+W0421 12:24:24.874308 870046 site-packages/torch/distributed/run.py:792] *****************************************
+W0421 12:24:24.874308 870046 site-packages/torch/distributed/run.py:792] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0421 12:24:24.874308 870046 site-packages/torch/distributed/run.py:792] *****************************************
+['relevance/embedding/train.py', 'relevance/embedding/config.json']
+['relevance/embedding/train.py', 'relevance/embedding/config.json']
+['relevance/embedding/train.py', 'relevance/embedding/config.json']
+['relevance/embedding/train.py', 'relevance/embedding/config.json']
+['relevance/embedding/train.py', 'relevance/embedding/config.json']
+['relevance/embedding/train.py', 'relevance/embedding/config.json']
+['relevance/embedding/train.py', 'relevance/embedding/config.json']
+['relevance/embedding/train.py', 'relevance/embedding/config.json']
+When using DistributedDataParallel (DDP), it is recommended to set `dataloader_drop_last=True` to avoid hanging issues with an uneven last batch. Setting `dataloader_drop_last=True`.
+✅ 使用本地模型: ./model/XLM-RoBERTa-Base
+No sentence-transformers model found with name ./model/XLM-RoBERTa-Base. Creating a new one with mean pooling.
+When using DistributedDataParallel (DDP), it is recommended to set `dataloader_drop_last=True` to avoid hanging issues with an uneven last batch. Setting `dataloader_drop_last=True`.
+✅ 使用本地模型: ./model/XLM-RoBERTa-Base
+When using DistributedDataParallel (DDP), it is recommended to set `dataloader_drop_last=True` to avoid hanging issues with an uneven last batch. Setting `dataloader_drop_last=True`.
+✅ 使用本地模型: ./model/XLM-RoBERTa-Base
+When using DistributedDataParallel (DDP), it is recommended to set `dataloader_drop_last=True` to avoid hanging issues with an uneven last batch. Setting `dataloader_drop_last=True`.
+✅ 使用本地模型: ./model/XLM-RoBERTa-Base
+When using DistributedDataParallel (DDP), it is recommended to set `dataloader_drop_last=True` to avoid hanging issues with an uneven last batch. Setting `dataloader_drop_last=True`.
+✅ 使用本地模型: ./model/XLM-RoBERTa-Base
+When using DistributedDataParallel (DDP), it is recommended to set `dataloader_drop_last=True` to avoid hanging issues with an uneven last batch. Setting `dataloader_drop_last=True`.
+✅ 使用本地模型: ./model/XLM-RoBERTa-Base
+When using DistributedDataParallel (DDP), it is recommended to set `dataloader_drop_last=True` to avoid hanging issues with an uneven last batch. Setting `dataloader_drop_last=True`.
+✅ 使用本地模型: ./model/XLM-RoBERTa-Base
+When using DistributedDataParallel (DDP), it is recommended to set `dataloader_drop_last=True` to avoid hanging issues with an uneven last batch. Setting `dataloader_drop_last=True`.
+✅ 使用本地模型: ./model/XLM-RoBERTa-Base
+No sentence-transformers model found with name ./model/XLM-RoBERTa-Base. Creating a new one with mean pooling.
+No sentence-transformers model found with name ./model/XLM-RoBERTa-Base. Creating a new one with mean pooling.
+No sentence-transformers model found with name ./model/XLM-RoBERTa-Base. Creating a new one with mean pooling.
+No sentence-transformers model found with name ./model/XLM-RoBERTa-Base. Creating a new one with mean pooling.
+No sentence-transformers model found with name ./model/XLM-RoBERTa-Base. Creating a new one with mean pooling.
+No sentence-transformers model found with name ./model/XLM-RoBERTa-Base. Creating a new one with mean pooling.
+No sentence-transformers model found with name ./model/XLM-RoBERTa-Base. Creating a new one with mean pooling.
+
+Computing widget examples:   0%|          | 0/1 [00:00<?, ?example/s]
+                                                                     
+
+Computing widget examples:   0%|          | 0/1 [00:00<?, ?example/s]
+                                                                     
+
+Computing widget examples:   0%|          | 0/1 [00:00<?, ?example/s]
+                                                                     
+
+Computing widget examples:   0%|          | 0/1 [00:00<?, ?example/s]
+                                                                     
+
+Computing widget examples:   0%|          | 0/1 [00:00<?, ?example/s]
+                                                                     
+
+Computing widget examples:   0%|          | 0/1 [00:00<?, ?example/s]
+Computing widget examples:   0%|          | 0/1 [00:00<?, ?example/s]
+Computing widget examples:   0%|          | 0/1 [00:00<?, ?example/s]
+                                                                     
+
+                                                                     
+
+                                                                     
+
+  0%|          | 0/6460 [00:00<?, ?it/s]
+  0%|          | 1/6460 [00:00<1:25:54,  1.25it/s]
+ ...
+  5%|▌         | 323/6460 [00:54<16:50,  6.08it/s]
+
+  0%|          | 0/3 [00:00<?, ?it/s][A
+                                                  
+
+                                     
+[A{'eval_loss': 0.026808280497789383, 'eval_runtime': 0.1705, 'eval_samples_per_second': 2445.87, 'eval_steps_per_second': 23.462, 'epoch': 1.0}
+
+  5%|▌         | 323/6460 [00:54<16:50,  6.08it/s]
+
+100%|██████████| 3/3 [00:00<00:00, 23.30it/s][A
+
+                                             [A
+  5%|▌         | 324/6460 [03:08<69:09:17, 40.57s/it]
+  ...
+  8%|▊         | 500/6460 [03:37<16:07,  6.16it/s]
+                                                  
+{'loss': 0.0302, 'grad_norm': 0.16186240315437317, 'learning_rate': 1.864268960125098e-05, 'epoch': 1.55}
+
+  8%|▊         | 500/6460 [03:37<16:07,  6.16it/s]
+  ...
+ 10%|█         | 646/6460 [04:01<15:41,  6.17it/s]
+
+  0%|          | 0/3 [00:00<?, ?it/s][A
+                                                  
+
+                                     
+[A{'eval_loss': 0.026901183649897575, 'eval_runtime': 0.1677, 'eval_samples_per_second': 2486.925, 'eval_steps_per_second': 23.855, 'epoch': 2.0}
+
+ 10%|█         | 646/6460 [04:01<15:41,  6.17it/s]
+
+100%|██████████| 3/3 [00:00<00:00, 23.76it/s][A
+
+                                             [A
+ 10%|█         | 647/6460 [04:06<2:33:32,  1.58s/it]
+ ...
+ 15%|█▌        | 969/6460 [04:59<14:48,  6.18it/s]
+
+  0%|          | 0/3 [00:00<?, ?it/s][A
+                                                  
+
+                                     
+[A{'eval_loss': 0.02705613523721695, 'eval_runtime': 0.1669, 'eval_samples_per_second': 2498.46, 'eval_steps_per_second': 23.966, 'epoch': 3.0}
+
+ 15%|█▌        | 969/6460 [04:59<14:48,  6.18it/s]
+
+100%|██████████| 3/3 [00:00<00:00, 23.67it/s][A
+
+                                             [AThe tokenizer you are loading from './model/XLM-RoBERTa-Base/checkpoint-323' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from './model/XLM-RoBERTa-Base/checkpoint-323' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from './model/XLM-RoBERTa-Base/checkpoint-323' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from './model/XLM-RoBERTa-Base/checkpoint-323' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from './model/XLM-RoBERTa-Base/checkpoint-323' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from './model/XLM-RoBERTa-Base/checkpoint-323' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from './model/XLM-RoBERTa-Base/checkpoint-323' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from './model/XLM-RoBERTa-Base/checkpoint-323' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+
+                                                  
+{'train_runtime': 304.8795, 'train_samples_per_second': 2713.334, 'train_steps_per_second': 21.189, 'train_loss': 0.028000206647150534, 'epoch': 3.0}
+
+ 15%|█▌        | 969/6460 [05:04<14:48,  6.18it/s]
+ 15%|█▌        | 969/6460 [05:04<28:46,  3.18it/s]
+Done. Saved to: ./model/XLM-RoBERTa-Base
+
+Batches:   0%|          | 0/2586 [00:00<?, ?it/s]
+Batches:   0%|          | 6/2586 [00:00<00:47, 54.36it/s]
+...
+Batches: 100%|██████████| 2586/2586 [00:16<00:00, 157.04it/s]
+
+Batches:   0%|          | 0/2586 [00:00<?, ?it/s]
+...
+Batches: 100%|██████████| 2586/2586 [00:50<00:00, 51.00it/s]
+
+Batches:   0%|          | 0/27 [00:00<?, ?it/s]
+Batches:  48%|████▊     | 13/27 [00:00<00:00, 128.18it/s]
+Batches: 100%|██████████| 27/27 [00:00<00:00, 137.89it/s]
+
+Batches:   0%|          | 0/27 [00:00<?, ?it/s]
+Batches:  11%|█         | 3/27 [00:00<00:00, 27.29it/s]
+Batches:  30%|██▉       | 8/27 [00:00<00:00, 36.17it/s]
+Batches:  52%|█████▏    | 14/27 [00:00<00:00, 42.96it/s]
+Batches:  78%|███████▊  | 21/27 [00:00<00:00, 51.33it/s]
+Batches: 100%|██████████| 27/27 [00:00<00:00, 51.25it/s]
+[Train] Best threshold = 0.702875 (optimized for macro_f1)
+[Train] Accuracy     : 0.657778
+[Train] Macro F1     : 0.615917
+[Train] Weighted F1  : 0.656640
+[Train] ROC-AUC      : 0.667702
+[Train] PR-AUC       : 0.499804
+
+[Test] Using train-derived threshold (official similarity)
+Accuracy     : 0.652278
+Macro F1     : 0.616107
+Weighted F1  : 0.653691
+ROC-AUC      : 0.665198
+PR-AUC       : 0.490233
+[rank0]:[W421 12:31:27.449177131 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
