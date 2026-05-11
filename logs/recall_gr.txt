@@ -767,9 +767,9 @@ test 8468
 PyTorch: setting up devices
 PyTorch: setting up devices
 train_DSI 7290907
-/home/work/xx/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
+/path/to/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
   super().__init__(**kwds)
-/home/work/xx/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
+/path/to/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
   super().__init__(**kwds)
 [{'text': '广场舞服装女高档洋气', 'output': '329 218 208 3'}, {'text': '广场舞服装女高档洋气', 'output': '329 501 329 1'}, {'text': '广场舞服装女高档洋气', 'output': '329 255 92 0'}, {'text': '广场舞服装女高档洋气', 'output': '346 329 432 0'}, {'text': '广场舞服装女高档洋气', 'output': '444 329 220 1'}]
 eval 6634
@@ -780,14 +780,14 @@ PyTorch: setting up devices
 eval 6634
 [{'text': '早教音乐播放器可以自己下载音乐', 'output': ['3 112 367 4']}, {'text': '女款风衣', 'output': ['117 243 354 6', '472 169 495 1']}, {'text': '涂层裤女新款', 'output': ['346 308 136 0', '278 436 9 0', '371 128 147 1', '250 501 297 0', '371 318 366 2', '442 128 234 0', '371 53 303 0', '346 490 250 0', '371 318 9 1']}, {'text': '秋季高端小衫新款', 'output': ['474 474 92 0', '462 365 410 0']}, {'text': '汽车手机支架', 'output': ['46 284 252 8', '46 450 511 3']}]
 test 8468
-/home/work/xx/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
+/path/to/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
   super().__init__(**kwds)
 PyTorch: setting up devices
 [{'text': '管小姐品质穿搭', 'output': '387 194 160 11'}, {'text': '机油杯螺丝拆卸工具', 'output': '22 94 415 0'}, {'text': '五叉烧月饼', 'output': '319 318 140 37'}, {'text': '五叉烧月饼', 'output': '319 318 140 4'}, {'text': '对联书楷书硬笔', 'output': '495 46 282 0'}]
 [{'text': '管小姐品质穿搭', 'output': '387 194 160 11'}, {'text': '机油杯螺丝拆卸工具', 'output': '22 94 415 0'}, {'text': '五叉烧月饼', 'output': '319 318 140 37'}, {'text': '五叉烧月饼', 'output': '319 318 140 4'}, {'text': '对联书楷书硬笔', 'output': '495 46 282 0'}]
 train_DSI 7290907
 train_DSI 7290907
-/home/work/xx/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
+/path/to/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
   super().__init__(**kwds)
 Using auto half precision backend
 [{'text': '广场舞服装女高档洋气', 'output': '329 218 208 3'}, {'text': '广场舞服装女高档洋气', 'output': '329 501 329 1'}, {'text': '广场舞服装女高档洋气', 'output': '329 255 92 0'}, {'text': '广场舞服装女高档洋气', 'output': '346 329 432 0'}, {'text': '广场舞服装女高档洋气', 'output': '444 329 220 1'}]
@@ -803,9 +803,9 @@ PyTorch: setting up devices
 PyTorch: setting up devices
 train_DSI 7290907
 [{'text': '管小姐品质穿搭', 'output': '387 194 160 11'}, {'text': '机油杯螺丝拆卸工具', 'output': '22 94 415 0'}, {'text': '五叉烧月饼', 'output': '319 318 140 37'}, {'text': '五叉烧月饼', 'output': '319 318 140 4'}, {'text': '对联书楷书硬笔', 'output': '495 46 282 0'}]
-/home/work/xx/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
+/path/to/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
   super().__init__(**kwds)
-/home/work/xx/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
+/path/to/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
   super().__init__(**kwds)
 train_DSI 7290907
 [{'text': '广场舞服装女高档洋气', 'output': '329 218 208 3'}, {'text': '广场舞服装女高档洋气', 'output': '329 501 329 1'}, {'text': '广场舞服装女高档洋气', 'output': '329 255 92 0'}, {'text': '广场舞服装女高档洋气', 'output': '346 329 432 0'}, {'text': '广场舞服装女高档洋气', 'output': '444 329 220 1'}]
@@ -817,10 +817,10 @@ PyTorch: setting up devices
 eval 6634
 [{'text': '早教音乐播放器可以自己下载音乐', 'output': ['3 112 367 4']}, {'text': '女款风衣', 'output': ['117 243 354 6', '472 169 495 1']}, {'text': '涂层裤女新款', 'output': ['346 308 136 0', '278 436 9 0', '371 128 147 1', '250 501 297 0', '371 318 366 2', '442 128 234 0', '371 53 303 0', '346 490 250 0', '371 318 9 1']}, {'text': '秋季高端小衫新款', 'output': ['474 474 92 0', '462 365 410 0']}, {'text': '汽车手机支架', 'output': ['46 284 252 8', '46 450 511 3']}]
 test 8468
-/home/work/xx/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
+/path/to/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
   super().__init__(**kwds)
 PyTorch: setting up devices
-/home/work/xx/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
+/path/to/kuaisearch/recall/GR/trainer.py:11: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `IndexingTrainer.__init__`. Use `processing_class` instead.
   super().__init__(**kwds)
 ***** Running training *****
   Num examples = 7,290,907

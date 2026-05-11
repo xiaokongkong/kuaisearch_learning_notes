@@ -35,21 +35,21 @@ STEP 1: Training DPR Model
 ⬇️ 使用 modelscope 下载模型: google-bert/bert-base-chinese -> ./model/google-bert/bert-base-chinese
 ⬇️ 使用 modelscope 下载模型: google-bert/bert-base-chinese -> ./model/google-bert/bert-base-chinese
 ⬇️ 使用 modelscope 下载模型: google-bert/bert-base-chinese -> ./model/google-bert/bert-base-chinese
-Downloading Model from https://www.modelscope.cn to directory: /home/work/xx/kuaisearch/model/google-bert/bert-base-chinese
+Downloading Model from https://www.modelscope.cn to directory: /path/to/kuaisearch/model/google-bert/bert-base-chinese
 ✅ 模型下载完成: ./model/google-bert/bert-base-chinese
-Downloading Model from https://www.modelscope.cn to directory: /home/work/xx/kuaisearch/model/google-bert/bert-base-chinese
+Downloading Model from https://www.modelscope.cn to directory: /path/to/kuaisearch/model/google-bert/bert-base-chinese
 ✅ 模型下载完成: ./model/google-bert/bert-base-chinese
-Downloading Model from https://www.modelscope.cn to directory: /home/work/xx/kuaisearch/model/google-bert/bert-base-chinese
+Downloading Model from https://www.modelscope.cn to directory: /path/to/kuaisearch/model/google-bert/bert-base-chinese
 ✅ 模型下载完成: ./model/google-bert/bert-base-chinese
-Downloading Model from https://www.modelscope.cn to directory: /home/work/xx/kuaisearch/model/google-bert/bert-base-chinese
+Downloading Model from https://www.modelscope.cn to directory: /path/to/kuaisearch/model/google-bert/bert-base-chinese
 ✅ 模型下载完成: ./model/google-bert/bert-base-chinese
-Downloading Model from https://www.modelscope.cn to directory: /home/work/xx/kuaisearch/model/google-bert/bert-base-chinese
+Downloading Model from https://www.modelscope.cn to directory: /path/to/kuaisearch/model/google-bert/bert-base-chinese
 ✅ 模型下载完成: ./model/google-bert/bert-base-chinese
-Downloading Model from https://www.modelscope.cn to directory: /home/work/xx/kuaisearch/model/google-bert/bert-base-chinese
+Downloading Model from https://www.modelscope.cn to directory: /path/to/kuaisearch/model/google-bert/bert-base-chinese
 ✅ 模型下载完成: ./model/google-bert/bert-base-chinese
-Downloading Model from https://www.modelscope.cn to directory: /home/work/xx/kuaisearch/model/google-bert/bert-base-chinese
+Downloading Model from https://www.modelscope.cn to directory: /path/to/kuaisearch/model/google-bert/bert-base-chinese
 ✅ 模型下载完成: ./model/google-bert/bert-base-chinese
-Downloading Model from https://www.modelscope.cn to directory: /home/work/xx/kuaisearch/model/google-bert/bert-base-chinese
+Downloading Model from https://www.modelscope.cn to directory: /path/to/kuaisearch/model/google-bert/bert-base-chinese
 ✅ 模型下载完成: ./model/google-bert/bert-base-chinese
 INFO:train:***** Running training *****
 INFO:train:  Num train examples = 284223

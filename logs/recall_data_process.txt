@@ -59,7 +59,7 @@ Attempting to load model: BAAI/bge-small-zh-v1.5
 ❌ Direct load failed, starting download from ModelScope: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
 Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
 ⬇️ 使用 modelscope 下载模型: BAAI/bge-small-zh-v1.5 -> ./model/BAAI/bge-small-zh-v1.5
-Downloading Model from https://www.modelscope.cn to directory: /home/work/xx/kuaisearch/model/BAAI/bge-small-zh-v1.5
+Downloading Model from https://www.modelscope.cn to directory: /path/to/kuaisearch/model/BAAI/bge-small-zh-v1.5
 
 Processing 13 items:   0%|          | 0.00/13.0 [00:00<?, ?it/s]
 

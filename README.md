@@ -188,7 +188,7 @@ snapshot_download(repo_id='benchen4395/KuaiSearch', repo_type='dataset', local_d
 
 ## 使用方式
 
-> 所有脚本都**必须从项目根目录 `KuaiSearch/`** 运行。新版脚本已经内置 `cd` 到项目根，所以从哪里调都行。
+> 所有脚本都**必须从项目根目录**（本仓库的 `kuaisearch_learning_notes/`）运行。新版脚本已经内置 `cd` 到项目根，所以从哪里调都行。
 >
 > 日志统一写到 `logs/`（首次运行请先 `mkdir -p logs`）。
 
