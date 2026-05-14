@@ -56,6 +56,11 @@ class IndexingTrainDataset(Dataset):
                                 return_tensors="pt",
                                 truncation='only_first',
                                 max_length=self.max_length).input_ids[0]
+        # In test mode, also surface ground-truth item_ids (if present) so the
+        # evaluator can score recall in the item space (not just the code space).
+        if self.flag == 'test' and isinstance(data, dict) and 'item_ids' in data:
+            label = {'output': data['output'], 'item_ids': data['item_ids']}
+            return input_ids, label
         return input_ids, data['output']
 
 

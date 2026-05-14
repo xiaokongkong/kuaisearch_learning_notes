@@ -19,6 +19,7 @@ QRELS_TSV_TEST = "recall/data/test.qrels.tsv"                    # Format: qid Q
 ITEM2CODE_OUTPUT_JSONL = "recall/data/item_text_codes.json"             # Mapping: item → code
 QUERY2CODE_OUTPUT_JSONL_TRAIN = "recall/data/query_item_code_train.json"  # Train mapping: query → item_code
 QUERY2CODE_OUTPUT_JSONL_TEST = "recall/data/query_item_code_test.json"    # Test mapping: query → item_code
+CODE2ITEMIDS_OUTPUT = "recall/data/code2itemids.json"                     # Reverse lookup: code_str → [item_id, ...]
 
 
 def load_corpus_texts_and_ids(path: str):
@@ -116,8 +117,9 @@ def build_query2code(
 
     # --------- Key Difference 1: Data structure for train vs test ---------
     if split_name == "test":
-        # Test: qid -> list of code strings (aggregated)
+        # Test: qid -> list of code strings + ground-truth item_ids
         qid2codes = {}
+        qid2itemids = {}
     else:
         # Train: list of individual records
         records = []
@@ -168,10 +170,12 @@ def build_query2code(
 
             # --------- Key Difference 2: Record handling ---------
             if split_name == "test":
-                # Test: Aggregate codes by query ID
+                # Test: Aggregate codes + ground-truth item_ids by query ID
                 if qid not in qid2codes:
                     qid2codes[qid] = []
+                    qid2itemids[qid] = []
                 qid2codes[qid].append(code_str)
+                qid2itemids[qid].append(str(docid))
             else:
                 # Train: Add individual record
                 records.append({
@@ -182,15 +186,17 @@ def build_query2code(
     # --------- Key Difference 3: File writing logic ---------
     with open(output_path, "w", encoding="utf-8") as f_out:
         if split_name == "test":
-            # Test: One record per query with list of codes
+            # Test: One record per query with list of codes + ground-truth item_ids
             out_records = []
             for qid, codes in qid2codes.items():
                 query = qid2query.get(qid)
                 if query is None:
                     continue
                 out_records.append({
+                    "qid": qid,
                     "text": query,
-                    "output": codes,      # List of code strings
+                    "output": codes,                  # List of code strings
+                    "item_ids": qid2itemids[qid],     # List of ground-truth item_ids (aligned with codes)
                 })
             json.dump(out_records, f_out, ensure_ascii=False, indent=2)
         else:
@@ -229,24 +235,48 @@ def main():
         f"Text count ({len(item_texts)}) does not match corpus_ids row count ({corpus_ids.shape[0]})! " \
         f"Verify encoding/filtering logic consistency."
 
-    # 3. Write item-to-code mapping
+    # 3. Write item-to-code mapping AND build code -> item_ids reverse lookup
     print(f"[main] Writing item2code JSON to {ITEM2CODE_OUTPUT_JSONL}")
     item_records = []
-    for text, row in tqdm(
-        zip(item_texts, corpus_ids),
+    code2itemids = {}     # code_str (full "c0 c1 c2 dup") -> [item_id, ...]
+    code2itemids_3 = {}   # code_str (prefix "c0 c1 c2", drop dup) -> [item_id, ...]
+    n_missing_item_id = 0
+    for text, row, item_id in tqdm(
+        zip(item_texts, corpus_ids, item_ids),
         total=len(item_texts),
         desc="Processing item2code"
     ):
         c0, c1, c2, dup = [int(x) for x in row.tolist()]
+        code_str = f"{c0} {c1} {c2} {dup}"
         item_records.append({
             "text": text,
-            "output": f"{c0} {c1} {c2} {dup}",
+            "output": code_str,
         })
-    
+
+        if item_id is None:
+            n_missing_item_id += 1
+            continue
+        code2itemids.setdefault(code_str, []).append(item_id)
+        code2itemids_3.setdefault(f"{c0} {c1} {c2}", []).append(item_id)
+
     with open(ITEM2CODE_OUTPUT_JSONL, "w", encoding="utf-8") as f_out:
         json.dump(item_records, f_out, ensure_ascii=False, indent=2)
-    
-    print("[main] Item-to-code mapping completed.")
+
+    # Save reverse lookup for evaluation (code -> [item_id, ...])
+    with open(CODE2ITEMIDS_OUTPUT, "w", encoding="utf-8") as f_out:
+        json.dump({
+            "full": code2itemids,        # keyed by "c0 c1 c2 dup"
+            "prefix3": code2itemids_3,   # keyed by "c0 c1 c2" (dup stripped)
+        }, f_out, ensure_ascii=False)
+
+    n_codes_full = len(code2itemids)
+    n_codes_prefix = len(code2itemids_3)
+    n_items_with_id = sum(len(v) for v in code2itemids.values())
+    avg_items_per_prefix = n_items_with_id / max(1, n_codes_prefix)
+    print(f"[main] Item-to-code mapping completed. "
+          f"unique full-codes={n_codes_full}, unique 3-prefix codes={n_codes_prefix}, "
+          f"avg items per 3-prefix={avg_items_per_prefix:.3f}, "
+          f"items missing item_id={n_missing_item_id}")
 
     # 4. Build item ID to corpus index mapping (for qrels to code lookup)
     print("[main] Building item_id -> index mapping...")

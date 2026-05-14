@@ -90,7 +90,52 @@ class TrieConstraintLogitsProcessor(LogitsProcessor):
 
 
 
-def evaluate(model, tokenizer, test_dataset, logits_processor, test_batch_size):
+def _load_code2itemids(path):
+    """Load reverse lookup table written by recall/data/process4gr.py.
+
+    Returns a dict with two views:
+      - "full":    "c0 c1 c2 dup" -> [item_id, ...]
+      - "prefix3": "c0 c1 c2"     -> [item_id, ...]   (dup stripped, unions all dup buckets)
+    """
+    if not os.path.isfile(path):
+        print(f"[evaluate] code2itemids file not found at {path}; "
+              f"item-level metrics will be skipped (only code-level metrics reported).")
+        return None
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _codes_to_itemids(rank_codes, code2itemids):
+    """Map an ordered list of generated code strings to an ordered list of item_ids.
+
+    The KuaiSearch code is "c0 c1 c2 dup". We try the full code first; if the
+    generated beam happens to land on a (c0,c1,c2) bucket whose `dup` was not
+    learned exactly, fall back to the 3-prefix bucket so we don't lose the hit.
+    Order is preserved; duplicate item_ids that resolve from later beams are
+    dropped (rank-stable de-dup).
+    """
+    full_map = code2itemids.get("full", {})
+    prefix_map = code2itemids.get("prefix3", {})
+    out = []
+    seen = set()
+    for code in rank_codes:
+        ids = full_map.get(code)
+        if not ids:
+            tokens = code.strip().split()
+            if len(tokens) >= 3:
+                ids = prefix_map.get(" ".join(tokens[:3]))
+        if not ids:
+            continue
+        for iid in ids:
+            if iid in seen:
+                continue
+            seen.add(iid)
+            out.append(iid)
+    return out
+
+
+def evaluate(model, tokenizer, test_dataset, logits_processor, test_batch_size,
+             code2itemids_path="recall/data/code2itemids.json"):
     model.eval()
     dataloader = DataLoader(
         test_dataset,
@@ -106,57 +151,126 @@ def evaluate(model, tokenizer, test_dataset, logits_processor, test_batch_size):
 
     K_LIST = [10, 20, 50]
 
+    # Code-level (legacy) metrics — kept for backwards comparison
     hits_at_k = {k: 0 for k in K_LIST}
     recall_at_k_sum = {k: 0.0 for k in K_LIST}
 
-    for batch in tqdm(dataloader, desc='Evaluating test queries'):
+    # Item-level metrics — the comparable numbers for BM25 / DPR
+    code2itemids = _load_code2itemids(code2itemids_path)
+    item_hits_at_k = {k: 0 for k in K_LIST}
+    item_recall_at_k_sum = {k: 0.0 for k in K_LIST}
+    item_mrr_at_k_sum = {k: 0.0 for k in K_LIST}
+    n_item_eval = 0
+    n_item_no_gt = 0
+
+    # The collator passes the raw `output` field through as `labels`. With the
+    # updated test JSON each entry is a dict {output: [code_str,...], item_ids: [...]}
+    # but legacy JSONs only carry the list of code strings — handle both.
+    test_records = getattr(test_dataset, "data", None)
+
+    for batch_idx, batch in enumerate(tqdm(dataloader, desc='Evaluating test queries')):
         inputs, labels = batch
         with torch.no_grad():
             batch_beams = model.generate(
                 inputs['input_ids'].to(model.device),
                 max_new_tokens=30,
-                num_beams=50,             
+                num_beams=50,
                 logits_processor=logits_processor,
-                num_return_sequences=50, 
+                num_return_sequences=50,
                 do_sample=False,
                 early_stopping=True,
             )
 
             batch_beams = batch_beams.reshape(inputs['input_ids'].shape[0], -1, batch_beams.shape[-1])
 
-        for beams, label in zip(batch_beams, labels):
-            rel_codes = [str(x) for x in label]
+        for in_batch_idx, (beams, label) in enumerate(zip(batch_beams, labels)):
+            # ----- code-level (legacy) -----
+            if isinstance(label, dict):
+                rel_codes = [str(x) for x in label.get("output", [])]
+                gt_item_ids = [str(x) for x in label.get("item_ids", [])]
+            else:
+                rel_codes = [str(x) for x in label]
+                gt_item_ids = []
+
             rel_set = set(rel_codes)
             num_rel = len(rel_set)
-            if num_rel == 0:
-                continue
 
             rank_list = tokenizer.batch_decode(
                 beams,
                 skip_special_tokens=True,
             )
-            # rank_list: ["docid1", "docid2", ...]
             list_len = len(rank_list)
 
-            hit_positions = [i for i, pred in enumerate(rank_list) if pred in rel_set]
-
-            if len(hit_positions) > 0:
-                first_hit = min(hit_positions)
+            if num_rel > 0:
+                hit_positions = [i for i, pred in enumerate(rank_list) if pred in rel_set]
+                if len(hit_positions) > 0:
+                    first_hit = min(hit_positions)
+                    for K in K_LIST:
+                        if first_hit < min(K, list_len):
+                            hits_at_k[K] += 1
                 for K in K_LIST:
-                    if first_hit < min(K, list_len):
-                        hits_at_k[K] += 1
+                    effective_k = min(K, list_len)
+                    topk = rank_list[:effective_k]
+                    rel_in_topk = sum(1 for x in topk if x in rel_set)
+                    recall_at_k_sum[K] += rel_in_topk / num_rel
+
+            # ----- item-level (code -> item_id reverse lookup) -----
+            if code2itemids is None:
+                continue
+
+            # Recover ground-truth item_ids: prefer the explicit `item_ids` field;
+            # otherwise reconstruct from the test record list aligned by index.
+            if not gt_item_ids and test_records is not None:
+                global_idx = batch_idx * test_batch_size + in_batch_idx
+                if 0 <= global_idx < len(test_records):
+                    rec = test_records[global_idx]
+                    if isinstance(rec, dict):
+                        gt_item_ids = [str(x) for x in rec.get("item_ids", [])]
+
+            if not gt_item_ids:
+                n_item_no_gt += 1
+                continue
+
+            gt_set = set(gt_item_ids)
+            num_gt = len(gt_set)
+            n_item_eval += 1
+
+            ranked_item_ids = _codes_to_itemids(rank_list, code2itemids)
+            ranked_len = len(ranked_item_ids)
+
+            # First hit position (for Hits@K and MRR@K)
+            first_hit_item = None
+            for i, iid in enumerate(ranked_item_ids):
+                if iid in gt_set:
+                    first_hit_item = i
+                    break
 
             for K in K_LIST:
-                effective_k = min(K, list_len)
-                topk = rank_list[:effective_k]
-                rel_in_topk = sum(1 for x in topk if x in rel_set)
-                recall_at_k_sum[K] += rel_in_topk / num_rel
+                effective_k = min(K, ranked_len)
+                if first_hit_item is not None and first_hit_item < effective_k:
+                    item_hits_at_k[K] += 1
+                    item_mrr_at_k_sum[K] += 1.0 / (first_hit_item + 1)
+                topk = ranked_item_ids[:effective_k]
+                rel_in_topk = sum(1 for x in topk if x in gt_set)
+                item_recall_at_k_sum[K] += rel_in_topk / num_gt
 
     total = len(test_dataset)
     metrics = {}
     for K in K_LIST:
-        metrics[f"Hits@{K}"] = hits_at_k[K] / total
-        metrics[f"Recall@{K}"] = recall_at_k_sum[K] / total
+        metrics[f"code_Hits@{K}"] = hits_at_k[K] / total if total else 0.0
+        metrics[f"code_Recall@{K}"] = recall_at_k_sum[K] / total if total else 0.0
+
+    if code2itemids is not None and n_item_eval > 0:
+        for K in K_LIST:
+            metrics[f"item_Hits@{K}"] = item_hits_at_k[K] / n_item_eval
+            metrics[f"item_Recall@{K}"] = item_recall_at_k_sum[K] / n_item_eval
+            metrics[f"item_MRR@{K}"] = item_mrr_at_k_sum[K] / n_item_eval
+        metrics["item_eval_queries"] = n_item_eval
+        metrics["item_skipped_no_gt"] = n_item_no_gt
+    else:
+        metrics["item_eval_skipped_reason"] = (
+            "code2itemids missing" if code2itemids is None else "no ground-truth item_ids in test set"
+        )
 
     print("Test metrics:", metrics)
     return metrics

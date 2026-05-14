@@ -55,7 +55,7 @@
 set -euo pipefail                # 出错即停
 cd "${PROJECT_ROOT}"             # 始终以项目根为工作目录
 export PYTHONPATH=...            # 让 common/ 可被 import
-export WANDB_DISABLED=true       # 禁用 wandb 上报
+export WANDB_DISABLED=true       # 禁用 wandb 上报（因为我没有key，所以禁用了；需要的话可以再打开）
 export WANDB_MODE=disabled
 ulimit -n 65535                  # 放开 fd 限制
 ```
@@ -80,6 +80,11 @@ ulimit -n 65535                  # 放开 fd 限制
   - 修正 `code_check()` 末尾保存路径 `item_code.pt` → `recall/data/embeddings/item_code.pt`。
 - `recall/data/process_pipeline.py`：子进程指定 `cwd=PROJECT_ROOT` 并注入 `PYTHONPATH`，6 步流水线在任意目录启动都能跑通。
 - `recall/data/title_embedding_prepare.py`：改成 try/except fallback 模式——先直连加载，失败则通过 `ensure_model_downloaded` 从 ModelScope 拉下来再加载；同时修复 CPU-only 环境下的 device 兼容问题。
+- **`recall/GR/` 增加 `code → item_id` 反查 + item-level 指标**：原 baseline 的 GR 评估只在「code 字符串空间」算 Recall@K，无法和 BM25/DPR/DocT5Query 的 item-level Recall 直接比较。改动：
+  - `recall/data/process4gr.py`：在生成 `item_text_codes.json` 的同时额外输出 `recall/data/code2itemids.json`，提供两种粒度的反查表：`full`（key 为 `"c0 c1 c2 dup"`）和 `prefix3`（key 为 `"c0 c1 c2"`，用于消歧 dup 不准时的 fallback）；测试集 JSON 每条记录新增 `qid` 与 `item_ids` 字段（与 `output` code 列表对齐）。
+  - `recall/GR/dataset.py`：test 模式下 `__getitem__` 把 `item_ids` 一并透传到 collator，避免按全局索引回查。
+  - `recall/GR/train.py` 的 `evaluate()`：新增 `_load_code2itemids` / `_codes_to_itemids`——把 50 个 beam 的 code 反查为 item_id 列表（rank-stable 去重，full 缺失时回退 3-prefix），再算 **item_Recall@{10,20,50}、item_Hits@{10,20,50}、item_MRR@{10,20,50}**；同时保留 code-level 指标（`code_Hits@K`、`code_Recall@K`）作为对照。
+  - 新增 `recall/GR/evaluate.py` + `scripts/recall_gr_eval.sh`：可对已训练好的 `DSI/best_model` 单独重跑评估，无需重训，输出 metrics 到 `DSI/best_model/test_metrics_item.json`。
 
 ### 4. Relevance 模块改动
 
@@ -210,6 +215,11 @@ nohup bash scripts/recall_dpr.sh > logs/recall_dpr.txt 2>&1 &
 
 # 2d. Generative Retrieval（基于 mT5 的 DSI）
 nohup bash scripts/recall_gr.sh > logs/recall_gr.txt 2>&1 &
+
+# 2e. （可选）GR item-level 评估：对已训练好的 best_model 重跑指标，
+#      会用 recall/data/code2itemids.json 把生成的 50 个 beam code
+#      反查成 item_id 列表，再算 Recall@K / Hits@K / MRR@K（与 BM25/DPR 同口径）。
+nohup bash scripts/recall_gr_eval.sh > logs/recall_gr_eval.txt 2>&1 &
 ```
 
 可自定义 GPU：

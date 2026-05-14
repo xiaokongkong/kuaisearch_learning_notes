@@ -682,13 +682,21 @@ item_code.pt
     	把 beam 用 tokenizer.batch_decode 解码成字符串 rank_list（同样是 code 字符串，例如 "329 218 208 3"）
       用 rel_set 和 rank_list 进行 hits@k、recall@k 的计算（集合字符串比较）
 
-⚠️ 注意：整个评估流程在 code 空间里完成，**没有 code → item_id 的反查**。代码里变量名
-   `doc_ids = model.generate(...)`（trainer.py）和注释 `# rank_list: ["docid1", "docid2", ...]`
+⚠️ 注意（旧 baseline 行为）：原始评估流程在 code 空间里完成，**没有 code → item_id 的反查**。
+   代码里变量名 `doc_ids = model.generate(...)`（trainer.py）和注释 `# rank_list: ["docid1", "docid2", ...]`
    （train.py）只是命名习惯，实际存的都是 code 字符串。
    后果：
    - 多个 item 被量化到同一个 code（`item_code.pt` 里 dup>0 的行），评估时会被当成同一条命中。
    - 指标衡量的是"生成的 code 是否落在该 query 对应商品的 code 集合里"，而不是"商品 id 是否命中"。
-   - 如果要拿到真正的 item_id 级召回，需要在 decode 之后再做一次 `code → [item_ids]` 的反向查表。
+
+✅ 已修复（本仓库改动）：
+   - `recall/data/process4gr.py` 增加输出 `recall/data/code2itemids.json`（`full` + `prefix3` 两种粒度）。
+   - `recall/data/process4gr.py` 测试集 JSON 新增 `qid` / `item_ids` 字段（与 `output` code 列表对齐）。
+   - `recall/GR/train.py` 的 `evaluate()` 在生成 50 个 beam code 之后，
+     通过 `_codes_to_itemids` 反查得到 item_id 列表（rank-stable 去重，full 缺失时回退 3-prefix），
+     再算 **item_Recall@K / item_Hits@K / item_MRR@K**（K∈{10,20,50}）；同时保留 code 级指标作对照。
+   - 新增独立评估入口 `recall/GR/evaluate.py` + `scripts/recall_gr_eval.sh`，可对已训练好的
+     `DSI/best_model` 单独重跑评估，无需重训。
 ```
 
 
@@ -703,17 +711,29 @@ item_code.pt
 | DocT5Query           | **0.0779** | **0.0473** | **0.1138** | **0.0505** | **0.1767** | **0.0530** | **0.2343** | **0.0540** |
 | DPR (BERT 双塔)      | 0.0584     | 0.0371     | 0.0919     | 0.0401     | 0.1491     | 0.0424     | 0.2011     | 0.0433     |
 
-Generative Retrieval (GR / DSI) 的评测指标是 Hits@k / Recall@k，但**评估对象是 code 字符串，不是 item_id**：
+Generative Retrieval (GR / DSI) 在 `recall/GR/train.py` 的 `evaluate()` 里同时打印了 **code 级**和 **item 级**两套指标：
 
 | 方法                   | Hits@10 | Recall@10 | Hits@20 | Recall@20 | Hits@50 | Recall@50 |
 | ---------------------- | ------- | --------- | ------- | --------- | ------- | --------- |
-| GR (mT5 + FAISS codes) | 0.0947  | 0.0611    | 0.1305  | 0.0867    | 0.1947  | 0.1307    |
+| GR (mT5 + FAISS codes), code 级 | 0.0947  | 0.0611    | 0.1305  | 0.0867    | 0.1947  | 0.1307    |
+| GR (mT5 + FAISS codes), item 级 | _见 `DSI/best_model/test_metrics_item.json`_ | | | | | |
 
-> ⚠️ **GR 指标不能直接和 BM25 / DocT5Query / DPR 比较**：
-> - 前三者是 `item_id` 级的召回：预测商品 id ∈ 真值 item_id 集合。
-> - GR 是 `code` 级的召回：预测 code 字符串（形如 `"329 218 208 3"`）∈ 真值商品对应的 code 集合；全流程没有 `code → item_id` 的反查。
-> - 多个不同商品被量化到同一个 code 时（`item_code.pt` 里 `dup > 0` 的行），GR 评估会把它们当成同一个命中，指标被天然高估。
-> - 真·端到端的 GR 召回，应该在生成 code 之后再做一步 `code → 候选 item_id 列表` 的反查，然后按 item_id 算 recall。这一步当前代码里没有。
+> ✅ **现在已经实现 `code → item_id` 反查**：
+> - `recall/data/process4gr.py` 在写出 `item_text_codes.json` 的同时，**新增** `recall/data/code2itemids.json`，
+>   提供两种 key：`full = "c0 c1 c2 dup"` / `prefix3 = "c0 c1 c2"`（dup 缺失时的 fallback）。
+> - `recall/GR/train.py` 的 `evaluate()` 把 50 个 beam code 反查为 item_id 列表（rank-stable 去重），再算
+>   `item_Recall@K / item_Hits@K / item_MRR@K`（K∈{10,20,50}）。code 级旧指标仍然保留，键名加前缀
+>   `code_Hits@K / code_Recall@K`。
+> - 想对已经训练好的 `DSI/best_model` 单独重跑 item 级评估，跑：
+>   ```bash
+>   bash scripts/recall_gr_eval.sh
+>   ```
+>   输出会写到 `DSI/best_model/test_metrics_item.json`。
+
+> ⚠️ 历史遗留：上表里的旧数据（`logs/recall_gr.txt`，9h53m / 30 epoch 训练末尾打印的 `Test metrics`）是 **code 级**指标，
+> 因此**不能直接和 BM25 / DocT5Query / DPR 的 item-id 级 Recall 比较**——多个不同商品被量化到同一个 code 时
+> （`item_code.pt` 里 `dup > 0` 的行），code 级评估会把它们当成同一个命中，指标偏乐观。
+> 拿可比指标：跑 `scripts/recall_gr_eval.sh` 得到 `item_Recall@K`。
 
 ### BM25
 
@@ -774,7 +794,7 @@ mT5-base 学 query → [c0 c1 c2 dup] 的生成任务，解码时用 Trie + 数�
 - best eval loss：`2.1553` @ `checkpoint-213630`（epoch 30）
 - eval loss 每个 epoch 都在下降（3.08 → 2.16），没看到过拟合。
 
-**测试集指标**：
+**测试集指标**（旧 baseline 输出，code 级）：
 
 ```py
 Test metrics: {
@@ -784,5 +804,37 @@ Test metrics: {
 }
 ```
 
-数字本身是"code 级"的，不可和 BM25/DPR 的 item_id 级指标直接对比（见上面的 ⚠️）。要换算成可比的 item_id 级召回，需要在 `model.generate` 输出后补一步 `code → item_id 列表` 的反查——当前 `recall/GR/train.py` 和 `recall/GR/trainer.py` 里都没做。
+数字是 **code 级**的，不能直接和 BM25/DPR 的 item-id 级指标对比。改造之后的 `evaluate()` 同时输出 code 级与 item 级两套：
+
+```py
+Test metrics: {
+  # code 级（保留，作对照）
+  'code_Hits@10': ...,  'code_Recall@10': ...,
+  'code_Hits@20': ...,  'code_Recall@20': ...,
+  'code_Hits@50': ...,  'code_Recall@50': ...,
+  # item 级（与 BM25/DPR 同口径）
+  'item_Hits@10': ..., 'item_Recall@10': ..., 'item_MRR@10': ...,
+  'item_Hits@20': ..., 'item_Recall@20': ..., 'item_MRR@20': ...,
+  'item_Hits@50': ..., 'item_Recall@50': ..., 'item_MRR@50': ...,
+  'item_eval_queries': N, 'item_skipped_no_gt': M,
+}
+```
+
+实现见 `recall/GR/train.py` 中的 `_load_code2itemids` 和 `_codes_to_itemids`：
+
+- `_load_code2itemids(path)`：加载 `recall/data/code2itemids.json`，里面有两个视图：
+  - `full`：`"c0 c1 c2 dup" -> [item_id, ...]`
+  - `prefix3`：`"c0 c1 c2"     -> [item_id, ...]`（dup 不准时的 fallback，把同一 (c0,c1,c2) 桶内所有 item 合并）
+- `_codes_to_itemids(rank_codes, code2itemids)`：把生成的 50 个 beam code 按顺序反查成 item_id 列表，
+  rank-stable 去重，full 缺失时回退 3-prefix；这样在 trie 没有学准 dup 的情况下不会丢命中。
+
+跑 item 级评估：
+
+```bash
+bash scripts/recall_gr_eval.sh
+# 或显式指定路径：
+MODEL_DIR=DSI/best_model BATCH_SIZE=32 bash scripts/recall_gr_eval.sh
+```
+
+输出写入 `DSI/best_model/test_metrics_item.json`。
 
